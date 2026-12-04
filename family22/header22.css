@@ -1,0 +1,24 @@
+/* The uploaded treatment: a red animated header over a quiet white page. */
+html,body,html[data-family-mode="familias"]{background:#fff!important}
+html[data-family-mode="familias"] body{background:#fff!important}
+html[data-family-mode="familias"] body::before,
+html[data-family-mode="familias"] body::after,
+html[data-family-mode="familias"] #app::before,
+html[data-family-mode="familias"] .layout::before{content:none!important;display:none!important;animation:none!important}
+body>#app{position:relative;z-index:1}
+html[data-family-mode="familias"] .family16-header,
+html[data-family-mode="familias"] .family16-header-small{
+  position:relative;isolation:isolate;overflow:hidden;background:#c80000!important;
+  animation:none!important;box-shadow:none!important;border-radius:0!important;
+}
+.header22-wave{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none;user-select:none}
+.family16-app .page-content{background:#fff!important}
+.family16-app.family16-home .page-content{margin-top:-12px!important;background:#fff!important;box-shadow:none!important}
+.family16-home .family16-school-logo{width:min(48vw,190px,calc((var(--family20-home-header) - 36px) * 1.6178));max-width:calc(100% - 100px)}
+.family16-app .mobile-nav.menu15-nav{background:#fbfdff;border-color:#e0edfa}
+/* Keep the white school mark legible before sign-in as well. */
+#school-access{padding:0 0 30px;justify-content:flex-start;gap:0;background:#fff}
+.header22-access-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;width:100%;min-height:210px;padding:26px 20px 40px;background:#c80000;box-sizing:border-box}
+.header22-access-hero .access20-logo{width:min(52vw,220px);max-width:100%;height:auto;flex-shrink:0}
+#school-access>.access20-card{position:relative;z-index:1;width:min(calc(100% - 36px),390px);margin:-18px auto 0;background:#fff;border-color:#e1edf8;box-shadow:0 6px 22px #123b6110}
+@media(max-height:650px){.header22-access-hero{min-height:158px;padding:14px 16px 32px}.header22-access-hero .access20-logo{width:160px}#school-access{padding:0 0 24px;gap:0}}
