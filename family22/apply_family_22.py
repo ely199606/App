@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Apply the supplied red header on every family route without changing app data."""
-import argparse, hashlib, json, re, shutil
+import argparse, base64, hashlib, json, re, shutil
 from pathlib import Path
 
 def digest(data):
@@ -13,12 +13,25 @@ def main():
     args=parser.parse_args()
     project=args.project.resolve(); assets=args.assets.resolve(); www=project/'app/src/main/assets/www'
     before={p.relative_to(www).as_posix():digest(p.read_bytes()) for p in www.rglob('*') if p.is_file()}
-    for name in ('header22.css','header22.js','header22.fragment.html'):
+    for name in ('header22.css','header22.js','header22.fragment.html','home22.fragment.html'):
         shutil.copyfile(assets/name,www/name)
+    inventory=json.loads((assets/'images64.json').read_text())
+    assert len(inventory['files'])==6
+    (www/'menu22').mkdir(exist_ok=True)
+    for record in inventory['files']:
+        name=record['file'];assert Path(name).name==name and name.endswith('.png')
+        data=base64.b64decode(record['base64'],validate=True)
+        assert len(data)==record['bytes'] and digest(data)==record['sha256']
+        (www/'menu22'/name).write_bytes(data)
     script=www/'family-menu.js'; text=script.read_text()
     marker="return `<header class=\"menu15-header family16-header ${page==='inicio'?'':'family16-header-small'}\">"
     assert text.count(marker)==1, 'Expected the shared family header'
     text=text.replace(marker,marker+"${window.AppSchoolingHeader22.markup('menu')}",1)
+    marker='<img class="family16-school-logo" src="icons/colegio-original.png" width="1600" height="989" alt="Colegio Virtual de Chile">'
+    assert text.count(marker)==1
+    text=text.replace(marker,marker+"${page==='inicio'?'<h1 class=\"home22-greeting\">Bienvenido(a)</h1><span class=\"home22-dash\" aria-hidden=\"true\"></span>':''}",1)
+    start=text.index('  function home() {'); end=text.index('  function bottomNav(',start)
+    text=text[:start]+'  function home() { return `'+(www/'home22.fragment.html').read_text().strip()+'`; }\n'+text[end:]
     script.write_text(text)
     script=www/'access20.js'; text=script.read_text()
     text,count=re.subn(r'(host\.innerHTML = `)(<img class="access20-logo"[^>]+>)',lambda m:m[1]+'<div class="header22-access-hero">${window.AppSchoolingHeader22.markup(\'access\')}'+m[2]+'</div>',text,count=1)
@@ -54,7 +67,8 @@ def main():
         'frontend_files':len(after),'background':'Uploaded red SVG header on all routes; white body and lower navigation',
         'animation_seconds':19,'visible_waves_per_header':1,'old_global_backdrop_removed':True,
         'changed_existing_frontend':sorted(k for k,v in before.items() if after.get(k)!=v),'added_frontend':sorted(set(after)-set(before)),
-        'existing_media_unchanged':True,'firebase_gate_preserved':True,'notice_transport_preserved':True,'publications_preserved':2}
+        'existing_media_unchanged':True,'firebase_gate_preserved':True,'notice_transport_preserved':True,'publications_preserved':2,
+        'reference_icons':6,'home_news_card':'red; opens the real notice inbox','home_resources_card':'light blue; opens support resources'}
     (project/'family22-report.json').write_text(json.dumps(report,indent=2)+'\n')
     (project/'ABRIR_ESTA_VERSION_PRIMERO.txt').write_text('APPSCHOOLING FAMILIAS 2.2.0\n\nAbrir AppSchooling_AndroidStudio_2_2.\nCabecera roja animada de la nueva referencia en inicio, ingreso y todas las secciones, sobre fondo blanco. Se conservan Academia Homeschool, los dos boletines, perfiles, credenciales y avisos.\n')
     print(json.dumps(report))
