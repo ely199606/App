@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: appschooling-family22-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   personalizar-y-compilar:
     runs-on: ubuntu-22.04

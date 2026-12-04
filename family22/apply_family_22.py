@@ -68,7 +68,7 @@ def main():
         'animation_seconds':19,'visible_waves_per_header':1,'old_global_backdrop_removed':True,
         'changed_existing_frontend':sorted(k for k,v in before.items() if after.get(k)!=v),'added_frontend':sorted(set(after)-set(before)),
         'existing_media_unchanged':True,'firebase_gate_preserved':True,'notice_transport_preserved':True,'publications_preserved':2,
-        'reference_icons':6,'home_news_card':'red; opens the real notice inbox','home_resources_card':'light blue; opens support resources'}
+        'reference_icons':6,'home_news_card':'red; opens the real notice inbox','home_resources_card':'removed per user request; main support-resources tile retained'}
     (project/'family22-report.json').write_text(json.dumps(report,indent=2)+'\n')
     (project/'ABRIR_ESTA_VERSION_PRIMERO.txt').write_text('APPSCHOOLING FAMILIAS 2.2.0\n\nAbrir AppSchooling_AndroidStudio_2_2.\nCabecera roja animada de la nueva referencia en inicio, ingreso y todas las secciones, sobre fondo blanco. Se conservan Academia Homeschool, los dos boletines, perfiles, credenciales y avisos.\n')
     print(json.dumps(report))
