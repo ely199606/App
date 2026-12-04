@@ -1,0 +1,18 @@
+/* Keep the same red family identity, with a little less intensity. */
+html[data-family-mode="familias"] .family16-header,
+html[data-family-mode="familias"] .family16-header-small,
+.header22-access-hero{background:#bc1b23!important}
+.header22-wave,.home22-promo-flow{filter:saturate(.84) brightness(.96)}
+.home22-promo{background:#bc1b23}
+.home22-cta{color:#bc1b23}
+.family16-home .home22-quick-button{background-color:#fff}
+.home22-greeting{font-size:18px!important;letter-spacing:-.25px;line-height:1.25;transition:opacity .25s ease,transform .25s ease,visibility .25s;opacity:0;visibility:hidden;transform:translateY(3px)}
+.home22-greeting[data-welcome-visible="true"]{opacity:1;visibility:visible;transform:none}
+.home22-greeting+.home22-dash{transition:opacity .25s ease;opacity:0}
+.home22-greeting[data-welcome-visible="true"]+.home22-dash{opacity:1}
+.family16-header-small{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;padding:18px 54px 25px;min-height:166px}
+.family16-header-small .family16-school-logo{width:min(41vw,156px);height:auto;max-width:100%;object-fit:contain}
+.family16-header-small .header23-academia-logo{width:clamp(190px,65vw,290px);max-width:calc(100vw - 116px);height:auto;aspect-ratio:632/178;filter:brightness(0) invert(1)}
+.header23-section-name{font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.25;text-align:center;color:#fff;font-weight:700;margin:0;max-width:100%;text-wrap:balance}
+@media(max-width:359px){.family16-header-small{padding-left:50px;padding-right:50px}.header23-section-name{font-size:16px}.home22-greeting{font-size:17px!important}}
+@media(prefers-reduced-motion:reduce){.home22-greeting,.home22-greeting+.home22-dash{transition:none!important;transform:none!important}}

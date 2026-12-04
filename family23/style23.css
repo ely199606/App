@@ -1,0 +1,121 @@
+/* Shared family menus: reference-blue symbols, white capsules and charcoal type. */
+html[data-family-mode="familias"]{
+  --family23-blue:#0054ac;--family23-red:#bc1b23;--family23-ink:#30333e;
+  --family23-muted:#626773;--family23-line:#d8dce3;--family23-shadow:0 4px 12px #18242e14,0 0 3px #202b3509;
+  --primary:#0054ac;--primary-soft:#f7f8fa;--ink:#30333e;--muted:#626773;--stroke:#d8dce3;
+}
+.family16-app .page-content{font-family:Arial,Helvetica,sans-serif;color:var(--family23-ink)}
+.family16-app :is(.family16-exam-page,.family16-page,.family16-planner-page,.family16-family-settings,.notice-page,.academy21){color:var(--family23-ink)}
+.family16-app :is(.family16-exam-page,.family16-page,.family16-planner-page,.family16-family-settings,.notice-page,.academy21) :is(h1,h2,h3,h4){color:var(--family23-ink)!important;font-family:Arial,Helvetica,sans-serif}
+.family16-app :is(.family16-exam-intro,.family16-intro,.page-sub,.family16-exam-body,.family16-exam-body p,.family16-exam-steps strong,.family16-exam-steps span,.family16-details-body,.family16-details-body ol,.family16-tip-steps,.family16-planner-empty,.card p,.notice-preview,.notice-body,.notice-page .notice-empty p,.academy21 p,.academy21-article-body p,.academy21-article-body li){color:var(--family23-ink)!important}
+.family16-app :is(.page-title,.section-heading,.section-title h2,.form-label){color:var(--family23-ink)!important}
+
+/* Only named interface symbols are recoloured: no mascot, photograph, brand or header-wave selectors. */
+.family16-app :is(svg.menu15-icon,svg.family16-icon,svg.as-icon,.family16-exam-symbol svg,svg.family16-exam-chevron,.academy21-menu-icon svg,.notice-heading-icon svg,.notice-card-icon svg,.notice-settings-icon svg,.notice-status-icon svg,.notice-empty-icon svg,svg.notice-settings-chevron,.notice-open-label svg,.notice-link svg,.focus-dial-book svg,.focus-journey-leaf svg){color:var(--family23-blue)!important}
+.family16-app :is(svg.menu15-icon,svg.family16-icon,svg.as-icon,.family16-exam-symbol svg,svg.family16-exam-chevron,.academy21-menu-icon svg,.notice-heading-icon svg,.notice-card-icon svg,.notice-settings-icon svg,.notice-status-icon svg,.notice-empty-icon svg,svg.notice-settings-chevron,.notice-open-label svg,.notice-link svg,.focus-dial-book svg,.focus-journey-leaf svg) [fill]:not([fill="none" i]):not([fill="transparent" i]):not([fill="#fff" i]):not([fill="#ffffff" i]):not([fill="white" i]):not([fill="#f8fcff" i]):not([fill="#e4f2ff" i]){fill:currentColor!important}
+.family16-app :is(svg.menu15-icon,svg.family16-icon,svg.as-icon,.family16-exam-symbol svg,svg.family16-exam-chevron,.academy21-menu-icon svg,.notice-heading-icon svg,.notice-card-icon svg,.notice-settings-icon svg,.notice-status-icon svg,.notice-empty-icon svg,svg.notice-settings-chevron,.notice-open-label svg,.notice-link svg,.focus-dial-book svg,.focus-journey-leaf svg) [stroke]:not([stroke="none" i]):not([stroke="transparent" i]):not([stroke="#fff" i]):not([stroke="#ffffff" i]):not([stroke="white" i]){stroke:currentColor!important}
+.family16-app :is(svg.menu15-icon,svg.family16-icon,svg.as-icon,.family16-exam-symbol svg,.notice-heading-icon svg) :is([fill="#f8fcff" i],[fill="#e4f2ff" i]){fill:#fff!important}
+.family16-app :is(.family16-group-icon,.family16-exam-symbol,.family16-chevron,.academy21-menu-icon,.notice-heading-icon,.notice-card-icon,.notice-settings-icon,.notice-status-icon,.notice-empty-icon,.focus-dial-book,.focus-journey-leaf){color:var(--family23-blue)!important}
+
+/* White outer capsules become rounded panels when their answers are expanded. */
+.family16-app :is(.family16-exam-menu,.family16-accordion,.family16-resource-links){gap:15px}
+.family16-app :is(.family16-exam-option,.family16-group,.family16-strategy,.family17-pomodoro,.notice-status-settings,.academy21-toc){background:#fff!important;border:1px solid #f0f1f3!important;border-radius:999px;box-shadow:var(--family23-shadow);overflow:hidden}
+.family16-app :is(.family16-exam-option,.family16-group,.family16-strategy,.family17-pomodoro,.notice-status-settings,.academy21-toc)[open]{border-radius:27px}
+.family16-app :is(.family16-exam-option,.family16-group,.family16-strategy,.family17-pomodoro,.notice-status-settings)>summary{
+  background-color:#fff!important;background-image:linear-gradient(135deg,#fff,#fcfcfc)!important;
+  color:var(--family23-ink)!important;border:0!important;border-radius:999px;min-height:76px;
+  padding:17px 19px;line-height:1.3;box-shadow:none;font-family:Arial,Helvetica,sans-serif;
+}
+.family16-app :is(.family16-exam-option,.family16-group,.family16-strategy,.family17-pomodoro,.notice-status-settings)[open]>summary{background-color:#fff!important;background-image:linear-gradient(135deg,#fff,#fcfcfc)!important;border-bottom:1px solid #e8eaee!important;border-radius:27px 27px 0 0}
+.family16-app :is(.family16-exam-option,.family16-group,.family16-strategy,.family17-pomodoro,.notice-status-settings)>summary:hover{background-color:#fff!important;background-image:linear-gradient(135deg,#fff,#f7f8fa)!important}
+.family16-app :is(.family16-exam-body,.family16-group-body,.family16-details-body,.family17-pomodoro-content,.notice-status-settings .notice-status){background:#fff!important;color:var(--family23-ink)!important}
+.family16-app .family16-exam-option-title{color:var(--family23-ink)!important;font-size:18px;font-weight:700;line-height:1.3;border-left:1.5px solid var(--family23-line);padding-left:15px}
+.family16-app .family16-exam-symbol{flex:0 0 34px;width:34px;height:36px}
+.family16-app .family16-exam-option>summary{gap:14px}
+.family16-app .family16-exam-chevron{color:var(--family23-blue)!important}
+.family16-app .family16-summary-copy{border-left:1.5px solid var(--family23-line);padding-left:15px}
+.family16-app .family16-summary-copy strong{color:var(--family23-ink)!important;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1.25}
+.family16-app .family16-summary-copy small{color:var(--family23-muted)!important;line-height:1.4}
+.family16-app .family16-group-icon{width:37px;flex:0 0 37px}
+.family16-app .family16-strategy>summary{min-height:58px;font-size:17px;padding:15px 18px}
+.family16-app .family16-strategy>summary>span:first-child{color:var(--family23-ink)!important}
+.family16-app .family16-example{background:#f6f7f9;color:var(--family23-ink);border:1px solid #e6e8ec}
+.family16-app .family16-resource-link,.family16-app .academy21-menu-card{background-color:#fff!important;background-image:linear-gradient(135deg,#fff,#fcfcfc)!important;border:1px solid #f0f1f3!important;border-radius:999px;box-shadow:var(--family23-shadow);color:var(--family23-ink)!important;text-align:left}
+.family16-app .family16-resource-link{padding:20px 21px;min-height:105px;gap:15px}
+.family16-app .family16-resource-link:hover,.family16-app .academy21-menu-card:hover{background-image:linear-gradient(135deg,#fff,#f7f8fa)!important}
+.family16-app .family16-resource-link .family16-summary-copy strong{font-size:20px}
+.family16-app .academy21-menu-card{min-height:116px;padding:23px;gap:17px}
+.family16-app .academy21-menu-icon{width:47px;height:47px}
+.family16-app .academy21-menu-card>span:last-child{min-width:0;border-left:1.5px solid var(--family23-line);padding-left:17px}
+.family16-app .academy21-menu-card strong{font-size:22px;color:var(--family23-ink)!important}
+.family16-app .academy21-menu-card small{color:var(--family23-muted)!important;font-size:16px}
+
+/* Pomodoro is another white menu option, with the same blue symbol and divider. */
+.family16-app .family17-pomodoro>summary{position:relative;padding-left:80px;justify-content:flex-start;font-size:18px;font-weight:700;background-image:linear-gradient(var(--family23-line),var(--family23-line)),linear-gradient(135deg,#fff,#fcfcfc)!important;background-size:1.5px 34px,100% 100%;background-repeat:no-repeat;background-position:63px center,0 0}
+.family16-app .family17-pomodoro>summary::before{content:'';position:absolute;left:22px;top:50%;width:29px;height:29px;transform:translateY(-50%);background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%230054ac' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='16' cy='18' r='11'/%3E%3Cpath d='M16 18v-7m0 7 4 3M12 3h8m-4 0v4'/%3E%3C/svg%3E")}
+.family16-app .family17-pomodoro>summary::after{margin-left:auto;color:var(--family23-blue)}
+.family16-app .focus-guide-bubble,.family16-app .focus-guide-bubble::before{background:#fff;border-color:var(--family23-line)}
+.family16-app .focus-visual :is(.focus-guide-name,#focus-guide-message,.dial-state,.dial-time,.focus-time-caption,.dial-prompt,.focus-journey-note,.focus-journey-label){color:var(--family23-ink)!important}
+.family16-app .focus-visual .focus-dial-button,.family16-app .focus-visual .focus-dial[data-phase=pausa] .focus-dial-button{background:#fff;color:var(--family23-ink);box-shadow:inset 0 0 0 1px var(--family23-line),0 4px 12px #18242e0d}
+.family16-app .focus-visual .dial-track{stroke:#e4e6eb}.family16-app .focus-visual .dial-progress,.family16-app .focus-visual .focus-dial[data-phase=pausa] .dial-progress{stroke:var(--family23-blue)}
+.family16-app .focus-visual .dial-prompt{background:#fff;border-color:var(--family23-line)}
+.family16-app .focus-journey-track{background:#e4e6eb}.family16-app #focus-journey-fill{background:var(--family23-blue)}
+.family16-app .focus-journey-leaf,.family16-app .focus-journey-stop.is-current .focus-journey-leaf,.family16-app .focus-journey-stop.is-complete .focus-journey-leaf{background:#fff;color:var(--family23-blue);border-color:var(--family23-line)}
+.family16-app .focus-journey-stop.is-current .focus-journey-leaf,.family16-app .focus-journey-stop.is-complete .focus-journey-leaf{border-color:var(--family23-blue);box-shadow:0 0 0 2px #0054ac12}
+
+/* Controls share the white treatment; a blue outline identifies selected states. */
+.family16-app :is(.button,.button.small,.button.secondary,.button.ghost,.academy21-primary,.academy21-secondary,.academy21-library-tabs button,.notice-back),
+.family16-app .notice-page :is(.notice-filters .button,.notice-filters .button.secondary,.notice-status .button){background:#fff!important;background-image:linear-gradient(135deg,#fff,#fcfcfc)!important;color:var(--family23-ink)!important;border:1px solid #e4e6eb!important;border-radius:999px;box-shadow:0 3px 9px #18242e0c!important;transform:none;font-family:Arial,Helvetica,sans-serif}
+.family16-app :is(.button,.academy21-primary,.academy21-secondary,.academy21-library-tabs button):hover,.family16-app .notice-page .notice-filters .button:hover{background:#fafbfc!important;color:var(--family23-ink)!important}
+.family16-app .academy21-library-tabs .is-active,.family16-app .notice-page .notice-filters .button:not(.secondary),.family16-app .family16-profile-options [aria-pressed=true]{border:1.5px solid var(--family23-blue)!important;box-shadow:inset 0 0 0 1px #0054ac0a,0 3px 9px #18242e0c!important;color:var(--family23-ink)!important}
+.family16-app :is(.input,.academy21-filters input,.academy21-filters select,.notice-select select){background:#fff!important;border-color:var(--family23-line)!important;color:var(--family23-ink)!important;border-radius:20px}
+.family16-app .academy21-filters label,.family16-app .notice-page .notice-select{color:var(--family23-ink)!important}
+.family16-app :is(.family16-exam-link,.family16-exam-phones>a,.family17-contact-link){background:#fff;color:var(--family23-ink)!important;border-color:#e4e6eb;border-radius:22px;box-shadow:0 3px 8px #18242e08}
+.family16-app .family16-exam-phones :is(span,strong,small),.family16-app .family16-exam-steps strong,.family16-app .family17-contact-link :is(strong,span){color:var(--family23-ink)!important}
+.family16-app .family16-exam-steps>li::before{background:#fff;border:1px solid var(--family23-line);color:var(--family23-blue)}
+.family16-app .notice-page :is(.notice-item,.notice-item.is-read,.notice-detail,.notice-empty,.notice-status,.family17-empty){background:#fff!important;border-color:#e6e8ed!important;box-shadow:var(--family23-shadow)!important}
+.family16-app .notice-page .notice-item{border-radius:30px!important}
+.family16-app .notice-page :is(.notice-category,.notice-unread-label,.notice-event,.notice-expired){background:#f4f5f7;color:var(--family23-ink)}
+.family16-app .notice-page .notice-card-icon{border-right-color:var(--family23-line)}
+.family16-app .notice-page :is(.notice-empty-icon,.notice-status-icon){background:#fff;border:1px solid #e5e7eb}
+.family16-app .notice-page :is(.notice-open-label,.notice-link,.notice-date,.notice-all-read,.notice-read-state){color:var(--family23-ink)!important}
+.family16-app .family17-empty-speech,.family16-app .family17-speech{background:#fff;border-color:var(--family23-line);color:var(--family23-ink)}
+.family16-app .family17-empty-speech::after,.family16-app .family17-speech::before{border-color:var(--family23-line)}
+
+/* Reading stays quiet and spacious; its photographs and editorial content are untouched. */
+.family16-app .academy21 :is(.academy21-publication,.academy21-empty,.academy21-toc,.academy21-video,.academy21-article-body .tile,.academy21-article-body .callout,.academy21-article-body .checklist){background:#fff;border-color:#e4e6eb;color:var(--family23-ink)}
+.family16-app .academy21 :is(.academy21-edition,.academy21-time,.academy21-publication-meta,.academy21-result-count,.academy21-library-foot,.academy21-article-intro,.academy21-article-body figcaption,.academy21-article-body .callout p,.academy21-article-body .checklist label,.academy21-article-body .checklist>small,.academy21-article-body .n,.academy21-article-body .kicker,.academy21-reading-progress label){color:var(--family23-ink)!important}
+.family16-app .academy21-toc{padding:0 18px;border-radius:27px}
+.family16-app .academy21-toc summary,.family16-app .academy21-toc button{color:var(--family23-ink)}
+.family16-app .academy21-reading-progress{border-color:var(--family23-line)}
+.family16-app .academy21 progress,.family16-app .academy21-article-body input[type=checkbox]{accent-color:var(--family23-blue)}
+.family16-app .academy21 progress::-webkit-progress-bar{background:#e7e9ed}.family16-app .academy21 progress::-webkit-progress-value{background:var(--family23-blue)}
+.family16-app .family16-family-settings .card,.family16-app .family16-planner-card,.family16-app .family16-family-settings .notice-status{background:#fff!important;border-color:#e6e8ed;border-radius:27px;box-shadow:0 4px 12px #18242e09}
+.family16-app .family16-planner-page :is(.day,.day b){background:#fff!important;color:var(--family23-ink)!important;border-color:#e0e3e9}
+.family16-app .family16-planner-page :is(.day.active,.day.active b){background:#fff!important;color:var(--family23-ink)!important;border-color:var(--family23-blue)}
+.family16-app .family16-planner-page .day.active{box-shadow:inset 0 0 0 1px var(--family23-blue)}
+.family16-app .family16-planner-page .badge{background:#f6f7f9;color:var(--family23-ink);border:1px solid #e1e4e9}
+.family16-app .check-circle{background:#fff;border-color:var(--family23-line);color:var(--family23-blue)}
+.family16-app .check-circle.done{background:#fff;color:var(--family23-blue);border-color:var(--family23-blue)}
+.family16-app [data-action=taskDelete]{color:var(--family23-blue)}
+
+/* Navigation is the deliberate red exception; school-header controls remain white. */
+.family16-app .mobile-nav.menu15-nav{background:#fff;border-color:#eee8e9;box-shadow:0 -3px 18px #a1212810}
+.family16-app .mobile-nav.menu15-nav .menu15-nav-button{color:var(--family23-red)!important;background:transparent}
+.family16-app .mobile-nav.menu15-nav .menu15-nav-button.is-active{background:#fbebed;color:var(--family23-red)!important}
+.family16-app .mobile-nav.menu15-nav .menu15-nav-button svg.menu15-icon{color:var(--family23-red)!important}
+.family16-app .family16-header .menu15-bell,.family16-app .family16-header .menu15-bell svg.menu15-icon,.family16-app .family16-header .family16-back,.family16-app .family16-header .family16-back svg{color:#fff!important}
+.family16-app .family16-header .menu15-bell svg.menu15-icon [stroke]:not([stroke="none"]),.family16-app .family16-header .family16-back svg [stroke]:not([stroke="none"]){stroke:#fff!important}
+.family16-app .family16-header .menu15-bell svg.menu15-icon [fill]:not([fill="none"]){fill:#fff!important}
+
+@media(max-width:359px){
+  .family16-app :is(.family16-exam-option,.family16-group)>summary{padding:15px 14px;gap:11px}
+  .family16-app .family16-exam-option-title,.family16-app .family16-summary-copy{padding-left:12px}
+  .family16-app .family16-exam-option-title{font-size:17px}
+  .family16-app .family16-resource-link{padding:18px 15px;gap:11px}
+  .family16-app .family16-resource-link .family16-summary-copy strong{font-size:18px}
+  .family16-app .academy21-menu-card{padding:21px 17px;gap:13px}
+  .family16-app .academy21-menu-card>span:last-child{padding-left:13px}
+  .family16-app .academy21-menu-card strong{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){.family16-app :is(.family16-exam-chevron,.family16-chevron,.notice-settings-chevron){transition:none}}
