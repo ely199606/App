@@ -91,6 +91,7 @@ html[data-family-mode="familias"]{
 .family16-app .academy21 progress,.family16-app .academy21-article-body input[type=checkbox]{accent-color:var(--family23-blue)}
 .family16-app .academy21 progress::-webkit-progress-bar{background:#e7e9ed}.family16-app .academy21 progress::-webkit-progress-value{background:var(--family23-blue)}
 .family16-app .family16-family-settings .card,.family16-app .family16-planner-card,.family16-app .family16-family-settings .notice-status{background:#fff!important;border-color:#e6e8ed;border-radius:27px;box-shadow:0 4px 12px #18242e09}
+.family16-app .page-content .card:not(.notice-open):not(.notice-detail){background:#fff!important}
 .family16-app .family16-planner-page :is(.day,.day b){background:#fff!important;color:var(--family23-ink)!important;border-color:#e0e3e9}
 .family16-app .family16-planner-page :is(.day.active,.day.active b){background:#fff!important;color:var(--family23-ink)!important;border-color:var(--family23-blue)}
 .family16-app .family16-planner-page .day.active{box-shadow:inset 0 0 0 1px var(--family23-blue)}
@@ -107,6 +108,15 @@ html[data-family-mode="familias"]{
 .family16-app .family16-header .menu15-bell,.family16-app .family16-header .menu15-bell svg.menu15-icon,.family16-app .family16-header .family16-back,.family16-app .family16-header .family16-back svg{color:#fff!important}
 .family16-app .family16-header .menu15-bell svg.menu15-icon [stroke]:not([stroke="none"]),.family16-app .family16-header .family16-back svg [stroke]:not([stroke="none"]){stroke:#fff!important}
 .family16-app .family16-header .menu15-bell svg.menu15-icon [fill]:not([fill="none"]){fill:#fff!important}
+
+/* Help and form dialogs are mounted next to the app, and share its treatment. */
+html[data-family-mode="familias"] :is(.family17-contact-dialog,.modal){background:#fff!important;color:#30333e}
+html[data-family-mode="familias"] :is(.family17-contact-dialog,.modal) :is(h1,h2,h3,p,strong,.form-label){color:#30333e!important}
+html[data-family-mode="familias"] .family17-contact-link{background:#fff!important;border:1px solid #e4e6eb;border-radius:28px;box-shadow:0 3px 9px #18242e0c;color:#30333e!important}
+html[data-family-mode="familias"] .family17-contact-link :is(strong,span){color:#30333e!important}
+html[data-family-mode="familias"] .family17-contact-close{background:#fff;border:1px solid #e4e6eb;color:#0054ac}
+html[data-family-mode="familias"] .modal .button{background:#fff!important;color:#30333e!important;border:1px solid #e4e6eb!important;border-radius:999px;box-shadow:0 3px 9px #18242e0c}
+html[data-family-mode="familias"] .modal svg.as-icon{color:#0054ac!important}
 
 @media(max-width:359px){
   .family16-app :is(.family16-exam-option,.family16-group)>summary{padding:15px 14px;gap:11px}
