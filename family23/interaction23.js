@@ -2,10 +2,30 @@
 (() => {
   'use strict';
   let deadline = null, timer = null, queued = false;
+  let lastRoute = null, entries = 0;
   const authorized = () => document.documentElement.dataset.schoolAccess === 'authorized';
   const remaining = () => deadline === null ? 0 : Math.max(0, deadline - performance.now());
+  function enterRoute() {
+    if (!authorized()) { lastRoute = null; return; }
+    const route = document.documentElement.dataset.appPage;
+    if (route === lastRoute) return;
+    if (['academia','boletines','boletin'].includes(route)) {
+      const content = document.querySelector('.page-content .academy21');
+      if (!content) return;
+      content.classList.add('academy23-enter');
+      const cards = [...content.querySelectorAll('.academy21-publication')];
+      cards.forEach(card => card.classList.add('academy23-card-enter'));
+      entries += 1;
+      setTimeout(() => {
+        content.classList.remove('academy23-enter');
+        cards.forEach(card => card.classList.remove('academy23-card-enter'));
+      }, 320);
+    }
+    lastRoute = route;
+  }
   function sync() {
     queued = false;
+    enterRoute();
     const greeting = document.querySelector('.home22-greeting');
     if (!authorized()) {
       deadline = null;
@@ -35,6 +55,10 @@
     shown:authorized() && document.documentElement.dataset.appPage === 'inicio' && deadline !== null && remaining() > 0,
     expired:deadline !== null && remaining() <= 0,
     remainingMs:Math.ceil(remaining())
+  })});
+  window.AppSchoolingTransition23 = Object.freeze({status: () => ({
+    route:lastRoute, entries,
+    enabled:!window.matchMedia('(prefers-reduced-motion: reduce)').matches
   })});
   sync();
 })();

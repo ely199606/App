@@ -41,6 +41,8 @@ def main():
     for name,digest in before.items():
         if name.lower().endswith(('.png','.jpg','.jpeg','.webp','.gif','.mp3','.wav','.ogg','.ttf','.otf','.woff','.woff2')):assert after[name]==digest,'Approved media changed: '+name
     report={'version':'2.3.0','version_code':230,'approved_base':'2.2.0','theme_file':'style23.css','theme_sha256':after['style23.css'],'frontend_files':len(after),'icon_blue':'#0054ac','navigation_red':'#bc1b23','text_color':'#30333e','welcome_seconds':4,'welcome_repeats_on_menu_back':False,'red_filter':'saturate(.84) brightness(.96)','academy_white_logo_routes':['academia','boletines','boletin'],'secondary_controls':'white rounded capsules and gray icon dividers','existing_media_unchanged':True,'native_auth_notices_and_data_preserved':True,'publications_preserved':2,'changed_existing_frontend':sorted(k for k,v in before.items() if after.get(k)!=v),'added_frontend':sorted(set(after)-set(before))}
+    report['academy_transitions']={'page_ms':180,'cards_ms':240,'translation_px':5,'stagger_ms':35,'does_not_restart_on_search':True,'respects_reduced_motion':True}
+    report['exam_external_links']='muted red with white text; internal options remain white'
     (project/'family23-report.json').write_text(json.dumps(report,indent=2)+'\n')
     (project/'ABRIR_ESTA_VERSION_PRIMERO.txt').write_text('APPSCHOOLING FAMILIAS 2.3.0\n\nAbrir AppSchooling_AndroidStudio_2_3.\nMenús blancos unificados, iconos azules y navegación roja, rojo más suave, saludo breve y marca blanca de Academia en sus tres secciones. Conserva perfiles, credenciales, avisos y los dos boletines.\n')
     print(json.dumps(report))

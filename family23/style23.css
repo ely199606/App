@@ -118,6 +118,11 @@ html[data-family-mode="familias"] .family17-contact-close{background:#fff;border
 html[data-family-mode="familias"] .modal .button{background:#fff!important;color:#30333e!important;border:1px solid #e4e6eb!important;border-radius:999px;box-shadow:0 3px 9px #18242e0c}
 html[data-family-mode="familias"] .modal svg.as-icon{color:#0054ac!important}
 
+/* Red identifies an actual external website, while internal answers stay white. */
+.family16-app .family16-exam-page a[href^="https://"]{background:#bc1b23!important;background-image:none!important;color:#fff!important;border:1px solid #ad1820!important;border-radius:22px;box-shadow:0 3px 9px #8b1a2214}
+.family16-app .family16-exam-page a[href^="https://"]:hover{background:#bc1b23!important;color:#fff!important;box-shadow:0 4px 12px #8b1a2222}
+.family16-app .family16-exam-page a[href^="https://"] :is(span,strong,small,svg){color:#fff!important}
+
 @media(max-width:359px){
   .family16-app :is(.family16-exam-option,.family16-group)>summary{padding:15px 14px;gap:11px}
   .family16-app .family16-exam-option-title,.family16-app .family16-summary-copy{padding-left:12px}
