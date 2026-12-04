@@ -1,0 +1,45 @@
+{
+  "bytes": 886099,
+  "sha256": "cdd66822beaf7d4a300902843ed2ef37bfbe7602d1e984e95bb64a692d8a924d",
+  "parts": [
+    {
+      "file": "media-pack-000.b64",
+      "bytes": 196608,
+      "sha256": "8346c8829a5efcb86b613fdfa66abf9615b4b3a73f3a591d3484c1fb83ca29e7",
+      "encoded_sha256": "6011c4b2670af4874a105eb1df24e5a6b2709aad186a5fcba5c0bbc641977671"
+    },
+    {
+      "file": "media-pack-001.b64",
+      "bytes": 196608,
+      "sha256": "33bd71fc35d7e695de543541d74917144bc32a67d5bb9ee8278bd1a97958faa8",
+      "encoded_sha256": "390408842d6efef393fcf306ddf76fdfbc0f74b5addd4662b6d53d382a530c46"
+    },
+    {
+      "file": "media-pack-002.b64",
+      "bytes": 196608,
+      "sha256": "1f1a1f6390a77d50a7703795fa680b9daf71960cda65c279e55db0d060a04efc",
+      "encoded_sha256": "16b1a76593f7a30e6d60efa457bddc326dd0610c4a1300c47c48eb07e0b6d080"
+    },
+    {
+      "file": "media-pack-003.b64",
+      "bytes": 196608,
+      "sha256": "67498c7181780638ddeed859230460a2214b8425b2eafab44f71f64ef2e17f2b",
+      "encoded_sha256": "99d9c4873b7903f158728a4dcf86e549283e2f2db4d39cf7bdf05a0b8f2464d4"
+    },
+    {
+      "file": "media-pack-004.b64",
+      "bytes": 99667,
+      "sha256": "bcd2da5a080e937e1b95e9681b0db6361e83c23283e937560c75ab58816ac5ae",
+      "encoded_sha256": "96c571577e763e8d1d6f0671a1c3ab8c026206755a36ca52943d30839031d3d8"
+    }
+  ],
+  "files": {
+    "academy-house-blue.png": "ef049930df8e2f5ef03eddc80d4f9c9fa90963bb258055d53d64cd0c861cf817",
+    "academy/images/photo-22.jpg": "28b395d841ee2bac8b3ac235560f17f7f94ce396eb7ab63668881107eb8e5d57",
+    "academy/images/photo-47.jpg": "1bc1fc510b6894d9135f3ff029ffa97a2a0bf12becee00ec5bbc68f5804234d0",
+    "academy/images/photo-51.jpg": "bcbbf53bd1122521dc6fc71d0be0206b27acfaf3d18c2e2223e1c769f01b91b3",
+    "academy/images/photo-55.jpg": "f97b073e9fb967415b1c28ffa7ed9832561e23a887ec96fba9461111bd8ff4cc",
+    "academy/images/photo-59.jpg": "7a2395cb48c2c08c7a55e0cecef79aa3ba186fe9d4597aef331a4e03ef5de1aa",
+    "academy/images/photo-63.jpg": "dcb93f335d2bdc68183c1de419c0603e7dce2c87e3ace9ac555d9eb1b392270b"
+  }
+}
