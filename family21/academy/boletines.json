@@ -1,0 +1,82 @@
+[
+  {
+    "id": "26",
+    "num": "01",
+    "cat": "Bienestar familiar",
+    "title": "Bienestar familiar: estrategias de autocuidado parental",
+    "short": "Cuidar de quienes cuidan",
+    "intro": "Acompañar la educación en el hogar requiere tiempo, energía y dedicación. Descubra estrategias para incorporar el autocuidado físico, mental y emocional a su vida cotidiana.",
+    "img": "51",
+    "time": "7 min de lectura",
+    "video": "cjkmDOE5pm8",
+    "vtitle": "¿Qué es el autocuidado y por qué es importante?",
+    "sections": [
+      [
+        "El autocuidado también es parte de educar",
+        "<p>La educación en casa ofrece múltiples oportunidades para el desarrollo familiar. Sin embargo, acompañar los aprendizajes y participar activamente en la formación de los hijos e hijas exige energía y tiempo. Reservar momentos para descansar y realizar actividades de bienestar permite afrontar las responsabilidades cotidianas con mayor equilibrio.</p><p>Además, al observar las prácticas de autocuidado de las personas adultas, los niños y niñas aprenden a reconocer la importancia del descanso, la relajación y los hábitos saludables.</p><div class=\"callout\"><p><strong>Una idea para recordar:</strong> el autocuidado no es un privilegio ocasional, sino una necesidad que forma parte del bienestar familiar.</p></div>"
+      ],
+      [
+        "Reconozca sus necesidades",
+        "<p>Dedique unos minutos a identificar cómo se siente a nivel físico, mental y emocional. Puede hacerlo individualmente o mediante conversaciones con su familia.</p><div class=\"tiles\"><div class=\"tile\"><span class=\"n\">01 · ESCRITURA</span><h3>Diario personal</h3><p>¿Qué me hizo sentir bien hoy? ¿Qué me generó estrés? ¿Qué necesito para mañana?</p></div><div class=\"tile\"><span class=\"n\">02 · CONCIENCIA CORPORAL</span><h3>Escaneo corporal</h3><p>En un lugar tranquilo, recorra mentalmente su cuerpo desde los pies hasta la cabeza y observe las sensaciones de tensión o incomodidad.</p></div><div class=\"tile\"><span class=\"n\">03 · REFLEXIÓN</span><h3>Preguntas que orientan</h3><p>¿Qué actividades me dan energía? ¿Cuáles me agotan? ¿Qué necesito para sentirme apoyado/a?</p></div><div class=\"tile\"><span class=\"n\">04 · ATENCIÓN</span><h3>Meditación</h3><p>Reserve un espacio para conectar con sus emociones, observar sus experiencias y cultivar la calma.</p></div></div>"
+      ],
+      [
+        "Identifique señales de sobrecarga",
+        "<p>El insomnio, los cambios en el estado de ánimo, la irritabilidad y la falta de motivación pueden ser señales de estrés o agotamiento. Reconocerlas tempranamente permite revisar las demandas de la rutina y los apoyos disponibles.</p><p>Si el malestar persiste o afecta su vida cotidiana, considere buscar orientación profesional.</p>"
+      ],
+      [
+        "Estrategias para la rutina diaria",
+        "<div class=\"tiles\"><div class=\"tile\"><h3>Descanse y recupere energía</h3><p>Cuide su horario de sueño, la alimentación y la actividad física.</p></div><div class=\"tile\"><h3>Establezca límites</h3><p>Aprenda a decir no, priorice tareas y mantenga expectativas realistas.</p></div><div class=\"tile\"><h3>Distribuya responsabilidades</h3><p>Dialogue con su familia, pida ayuda y delegue cuando sea posible.</p></div><div class=\"tile\"><h3>Reserve tiempo personal</h3><p>Incorpore pausas, respiración consciente, lectura, música u otras actividades de su interés.</p></div></div><p>Organice el día distinguiendo las tareas urgentes de aquellas que pueden esperar. Las pausas y actividades agradables ayudan a distribuir su energía.</p>"
+      ],
+      [
+        "Construya redes de apoyo",
+        "<p>Compartir experiencias con otras familias que educan en casa, amistades o familiares puede favorecer una sensación de conexión y respaldo. Los grupos de juego, encuentros y actividades comunitarias son oportunidades para construir estas redes.</p><figure><img src=\"images/photo-47.jpg\" alt=\"Niñas colaborando en una actividad de juego\"><figcaption>Las actividades compartidas pueden favorecer el diálogo y la colaboración.</figcaption></figure><div class=\"tiles\"><div class=\"tile\"><h3>Reunión familiar</h3><p>Escuchen las necesidades de cada integrante y construyan un acuerdo que puedan revisar posteriormente.</p></div><div class=\"tile\"><h3>Juegos y conversación</h3><p>Disfruten actividades colaborativas o un círculo de la palabra donde todos puedan expresarse.</p></div></div>"
+      ],
+      [
+        "Su plan de autocuidado",
+        "<p>Identifique actividades que le transmitan calma y bienestar. Defina metas realistas: por ejemplo, realizar actividad física tres veces por semana, meditar diez minutos al día o reservar veinte minutos para leer. Ajuste estas metas a sus gustos y posibilidades.</p><div class=\"checklist\" id=\"academy-checklist\"><h3>Mi compromiso de esta semana</h3><small>Actividad propuesta · marque las acciones que quiera incorporar.</small><label><input type=\"checkbox\" data-academy-check=\"0\"><span>Reservar un momento de descanso personal.</span></label><label><input type=\"checkbox\" data-academy-check=\"1\"><span>Identificar una actividad que me ayude a recuperar energía.</span></label><label><input type=\"checkbox\" data-academy-check=\"2\"><span>Conversar con mi familia sobre la distribución de responsabilidades.</span></label><label><input type=\"checkbox\" data-academy-check=\"3\"><span>Contactar a una persona de confianza si necesito apoyo.</span></label><label><input type=\"checkbox\" data-academy-check=\"4\"><span>Revisar cómo me he sentido y ajustar mi plan.</span></label><progress max=\"5\" value=\"0\" id=\"academy-checkprogress\"></progress><small id=\"academy-checkcount\">0 de 5 acciones seleccionadas</small></div><p>Evalúe periódicamente su plan y ajústelo según sus necesidades. Puede incorporar también un registro de gratitud o conversaciones con personas de confianza.</p>"
+      ]
+    ],
+    "year": 2026,
+    "status": "published",
+    "order": 100,
+    "cover": "images/photo-51.jpg"
+  },
+  {
+    "id": "14",
+    "num": "02",
+    "cat": "Ciudadanía digital",
+    "title": "Educar para la ciudadanía responsable en línea",
+    "short": "Ciudadanía responsable en línea",
+    "intro": "Orientaciones para acompañar a niños, niñas y adolescentes en el ejercicio ético, seguro y participativo de sus derechos y responsabilidades en el mundo digital.",
+    "img": "63",
+    "time": "6 min de lectura",
+    "video": "fb506ebswb8",
+    "vtitle": "¿Qué es la huella digital?",
+    "sections": [
+      [
+        "¿Qué es la ciudadanía digital?",
+        "<p>La ciudadanía responsable implica participar de forma activa y ética en la sociedad, reconocer los derechos y responsabilidades propios y contribuir al bienestar colectivo. En los entornos virtuales, estos principios orientan la construcción de comunidades digitales inclusivas, participativas y respetuosas.</p><p>La interacción digital trasciende los límites territoriales. Por eso, formar ciudadanos responsables también requiere acompañar las decisiones que niños y niñas toman en línea.</p>"
+      ],
+      [
+        "Principios de una ciudadanía responsable",
+        "<div class=\"tiles\"><div class=\"tile\"><span class=\"n\">01</span>Respeto por los derechos y la dignidad de los demás.</div><div class=\"tile\"><span class=\"n\">02</span>Participación activa y responsable en la comunidad.</div><div class=\"tile\"><span class=\"n\">03</span>Justicia social, pluralismo, inclusión y equidad.</div><div class=\"tile\"><span class=\"n\">04</span>Sostenibilidad y cuidado del medio ambiente.</div><div class=\"tile\"><span class=\"n\">05</span>Toma de decisiones éticas.</div><div class=\"tile\"><span class=\"n\">06</span>Colaboración y empatía.</div></div><p>Reconocer la diversidad de contextos, perspectivas y opiniones favorece la participación y previene la exclusión. También permite buscar soluciones a desafíos comunes desde distintos enfoques.</p>"
+      ],
+      [
+        "Participar en el mundo digital",
+        "<p>La ciudadanía digital no se reduce al uso seguro de las tecnologías. También comprende la participación constructiva en comunidades y espacios virtuales.</p><ul><li>Participar en debates, talleres y comunidades en línea.</li><li>Usar redes sociales y plataformas de forma ética.</li><li>Difundir prácticas de seguridad y alfabetización digital.</li><li>Colaborar en campañas informativas y proyectos de interés comunitario.</li><li>Reportar conductas inapropiadas y desinformación.</li><li>Crear contenidos positivos y proteger la privacidad.</li><li>Desarrollar y compartir habilidades digitales para disminuir brechas.</li></ul><figure><img src=\"images/photo-55.jpg\" alt=\"Estudiante trabajando con un computador\"><figcaption>El acompañamiento educativo favorece un uso reflexivo de la tecnología.</figcaption></figure>"
+      ],
+      [
+        "Ocho estrategias para acompañar en casa",
+        "<div class=\"tiles\"><div class=\"tile\"><span class=\"n\">01</span><h3>Educación temprana</h3><p>Converse desde la infancia sobre respeto, seguridad y privacidad.</p></div><div class=\"tile\"><span class=\"n\">02</span><h3>Confianza y comunicación</h3><p>Haga preguntas abiertas sobre sus experiencias digitales.</p></div><div class=\"tile\"><span class=\"n\">03</span><h3>Modelado</h3><p>Sea un ejemplo de uso ético y responsable.</p></div><div class=\"tile\"><span class=\"n\">04</span><h3>Límites acordados</h3><p>Dialogue sobre tiempos de pantalla y contenidos adecuados.</p></div><div class=\"tile\"><span class=\"n\">05</span><h3>Privacidad</h3><p>Enseñe a proteger datos personales y utilizar contraseñas seguras.</p></div><div class=\"tile\"><span class=\"n\">06</span><h3>Respeto en línea</h3><p>Promueva la cortesía, la empatía y la reflexión sobre las consecuencias de las acciones.</p></div><div class=\"tile\"><span class=\"n\">07</span><h3>Participación activa</h3><p>Anime a colaborar en proyectos y actividades educativas positivas.</p></div><div class=\"tile\"><span class=\"n\">08</span><h3>Supervisión y acompañamiento</h3><p>Oriente y acompañe el uso de las plataformas de acuerdo con la edad.</p></div></div>"
+      ],
+      [
+        "Una conversación en familia",
+        "<div class=\"callout guided-activity\"><div class=\"kicker\">Actividad propuesta · 15 a 20 minutos</div><h3>¿Qué haríamos en esta situación?</h3><p>Destinen un momento de la jornada de educación en el hogar para conversar en familia. Lean las siguientes situaciones, escuchen las respuestas de sus hijos e hijas y compartan también cómo actuarían ustedes. Adapten las preguntas a su edad y experiencias digitales.</p><div class=\"scenario\"><span class=\"scenario-number\">01</span><div><h4>Proteger nuestra privacidad</h4><p>Mientras utilizas un juego en línea, otra persona te pide una fotografía, tu dirección o tu número de teléfono.</p><ul><li>¿Qué información compartirías y cuál preferirías mantener privada? ¿Por qué?</li><li>¿Cómo podrías responder a esa solicitud? ¿A quién acudirías si tienes dudas?</li></ul></div></div><div class=\"scenario\"><span class=\"scenario-number\">02</span><div><h4>Relacionarnos con respeto</h4><p>En un grupo virtual, alguien comparte una imagen de otra persona para burlarse de ella.</p><ul><li>¿Cómo crees que se sentiría esa persona?</li><li>¿Qué podrías hacer para no contribuir a la burla y apoyar a quien la recibe?</li><li>¿En qué situaciones sería importante pedir ayuda a un adulto de confianza?</li></ul></div></div><div class=\"scenario\"><span class=\"scenario-number\">03</span><div><h4>Modelar el uso responsable de la tecnología</h4><p>Durante una actividad de aprendizaje en casa, un integrante de la familia comparte una noticia sin comprobar su origen.</p><ul><li>¿Cómo podríamos comprobar si esa información es confiable antes de compartirla?</li><li>¿Qué hábitos digitales de los adultos nos ayudan a aprender a usar la tecnología responsablemente?</li><li>¿Qué práctica podríamos mejorar juntos como familia?</li></ul></div></div><div class=\"family-agreement\"><h4>Construyamos un acuerdo familiar</h4><p>Elijan una práctica concreta para esta semana, definan cómo la llevarán a cabo y acuerden cuándo conversarán sobre sus avances. Por ejemplo, verificar juntos la fuente de una noticia antes de compartirla.</p><p class=\"agreement-prompt\"><strong>Nuestro acuerdo:</strong> ¿Qué haremos? · ¿Cómo nos acompañaremos? · ¿Cuándo revisaremos nuestro compromiso?</p></div></div><p>El diálogo, el ejemplo y el acompañamiento familiar en los procesos de educación en el hogar contribuyen a formar ciudadanos y ciudadanas digitales conscientes, responsables y comprometidos con el bienestar colectivo.</p>"
+      ]
+    ],
+    "year": 2026,
+    "status": "published",
+    "order": 99,
+    "cover": "images/photo-63.jpg"
+  }
+]
