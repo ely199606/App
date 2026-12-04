@@ -1,0 +1,10 @@
+/* Exact uploaded wave treatment, adapted to the real safe WebView viewport. */
+html,body{background:#fff!important}
+#school-waves{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;background:#fff;pointer-events:none;z-index:0;isolation:isolate}
+body>#app{position:relative;z-index:1}
+#school-waves .school-wave{position:absolute;inset:0 0 auto;height:40%;overflow:hidden;background:linear-gradient(180deg,#c7131f 0%,#de3034 26%,#f47b7e 56%,#fbe3e3 80%,#fff 100%)}
+#school-waves .school-wave-green{inset:auto 0 0;height:30%;background:linear-gradient(0deg,#0c8a35 0%,#23a54d 26%,#8bd89a 58%,#e5f5e8 81%,#fff 100%)}
+#school-waves .school-wave-fluid{position:absolute;inset:0;width:100%;height:100%;filter:blur(2.5px)}
+#school-waves .school-wave:after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(255,255,255,.92) 78%,#fff 100%)}
+#school-waves .school-wave-green:after{inset:0 0 55%;background:linear-gradient(#fff,rgba(255,255,255,.92) 22%,transparent)}
+#school-waves .school-wave-green .school-wave-fluid{transform:rotate(180deg)}
