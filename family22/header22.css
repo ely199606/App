@@ -22,3 +22,32 @@ html[data-family-mode="familias"] .family16-header-small{
 .header22-access-hero .access20-logo{width:min(52vw,220px);max-width:100%;height:auto;flex-shrink:0}
 #school-access>.access20-card{position:relative;z-index:1;width:min(calc(100% - 36px),390px);margin:-18px auto 0;background:#fff;border-color:#e1edf8;box-shadow:0 6px 22px #123b6110}
 @media(max-height:650px){.header22-access-hero{min-height:158px;padding:14px 16px 32px}.header22-access-hero .access20-logo{width:160px}#school-access{padding:0 0 24px;gap:0}}
+/* Home follows the reference's blue quick links and red school-news card. */
+.family16-app{container-type:inline-size}
+.family16-home .family16-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:clamp(196px,61.2114772cqw,286px);min-height:clamp(196px,61.2114772cqw,286px);padding:16px 54px 32px}
+.family16-home .family16-school-logo{width:clamp(142px,44.3cqw,206px);max-width:100%;max-height:none}
+.home22-greeting{font-family:Arial,Helvetica,sans-serif;font-size:clamp(23px,6.9cqw,32px);font-weight:750;letter-spacing:-.9px;line-height:1.2;margin:0;color:#fff}
+.home22-dash{display:block;width:clamp(25px,7.3cqw,34px);height:4px;border-radius:99px;background:white;margin-top:5px}
+.family16-app.family16-home .page-content{display:block;min-height:0;margin:-20px 0 0!important;padding:17px 16px 24px!important;border:0!important;border-radius:29px 29px 0 0!important;background:#fff!important}
+.home22-dashboard{width:100%;font-family:Arial,Helvetica,sans-serif;color:#30333e}
+.home22-title{font-size:clamp(18px,5.15cqw,24px);letter-spacing:-.5px;line-height:1.15;font-weight:750;margin:0 0 12px 6px;color:#30333e}
+.family16-home .home22-quick{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(9px,2.7cqw,16px);row-gap:clamp(11px,3.2cqw,18px);max-width:none;width:100%}
+.family16-home .home22-quick-button{appearance:none;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;min-width:0;width:100%;height:clamp(57px,14.5cqw,84px);min-height:clamp(57px,14.5cqw,84px);aspect-ratio:auto;padding:7px clamp(7px,2.4cqw,14px) 7px clamp(14px,4.6cqw,27px);gap:clamp(7px,2.5cqw,14px);border:0;border-radius:99px;background:linear-gradient(135deg,#fff,#fcfcfc);box-shadow:0 4px 9px #18242e16,0 0 3px #202b3510;color:#30333e;overflow:visible}
+.family16-home .home22-quick-button:hover{transform:translateY(-1px);background:#fff;box-shadow:0 6px 12px #18242e1c}
+.family16-home .home22-quick-button:active{transform:scale(.98)}
+.home22-quick-icon{width:clamp(32px,10.6cqw,52px);height:clamp(32px,10.6cqw,52px);object-fit:contain;flex-shrink:0}
+.family16-home .home22-label{display:block;max-width:none;border-left:1.5px solid #d8dce3;padding-left:clamp(8px,2.9cqw,16px);font-family:Arial,Helvetica,sans-serif;font-size:clamp(12px,3.45cqw,18px);font-weight:700;letter-spacing:-.45px;line-height:1.14;color:#30333e}
+.home22-promo,.home22-resources{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;border-radius:clamp(13px,3.8cqw,22px);padding:clamp(14px,3.1cqw,21px) clamp(19px,5.7cqw,32px)}
+.home22-promo{background:#d00000;color:#fff;margin-top:clamp(24px,7.2cqw,40px);min-height:clamp(142px,35.2cqw,202px)}
+.home22-promo-flow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.home22-promo h3,.home22-resources h3{font-family:Arial,Helvetica,sans-serif;font-size:clamp(19px,5.15cqw,28px);font-weight:750;line-height:1.04;letter-spacing:-.5px;margin:0 0 7px;max-width:70%;color:inherit}
+.home22-promo p,.home22-resources p{font-size:clamp(13px,3.05cqw,16px);line-height:1.22;letter-spacing:-.1px;margin:0 0 10px;max-width:70%;color:inherit}
+.home22-cta{display:inline-flex;align-items:center;gap:8px;min-height:36px;border:0;border-radius:99px;padding:8px 13px;background:#fff;color:#cf0000;font-family:Arial,Helvetica,sans-serif;font-size:clamp(12px,2.95cqw,15px);font-weight:700;line-height:1.1;cursor:pointer}
+.home22-cta span{font-size:20px;line-height:.7}.home22-cta:focus-visible{outline:3px solid #347ec2;outline-offset:3px}
+.home22-promo-icon{position:absolute;width:clamp(52px,16.2cqw,88px);height:auto;right:clamp(27px,9.4cqw,52px);top:29%;object-fit:contain;pointer-events:none}
+.home22-resources{background:#edf2f7;color:#30333e;margin-top:clamp(14px,3.7cqw,22px);min-height:clamp(126px,28.4cqw,170px)}
+.home22-resources::before{content:'';position:absolute;z-index:-1;width:70%;height:150%;border-radius:50%;background:#dbe6f3;right:-18%;top:5%;pointer-events:none}
+.home22-resources h3{max-width:100%;font-size:clamp(17px,4.7cqw,26px);white-space:nowrap;margin-bottom:8px}
+.home22-resources .home22-cta{background:#0054ac;color:#fff}
+.home22-resources-icon{position:absolute;width:clamp(56px,20cqw,106px);height:auto;right:clamp(24px,8.2cqw,46px);top:35%;object-fit:contain;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.family16-home .home22-quick-button{transition:none!important;transform:none!important}}
