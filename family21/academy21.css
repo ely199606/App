@@ -1,0 +1,56 @@
+/* Academia Homeschool — banco y lectura de boletines dentro de la app familiar. */
+.academy21{width:100%;min-width:0;color:#163e63;overflow-wrap:anywhere;font-family:inherit}
+.academy21 button,.academy21 input,.academy21 select,.academy21 a{font-family:inherit}
+.academy21 h1,.academy21 h2,.academy21 h3,.academy21 h4{color:#075eac;letter-spacing:0;overflow-wrap:anywhere}
+.academy21 h1{font-size:clamp(26px,6.4vw,34px);line-height:1.18;margin:0 0 13px;font-weight:700}
+.academy21 h2{font-size:24px;line-height:1.25;margin:0 0 13px}
+.academy21 h3{font-size:20px;line-height:1.3;margin:0 0 9px}
+.academy21 p{font-size:18px;line-height:1.6;color:#425d77;margin:0 0 15px}
+.academy21-heading{margin-bottom:24px}.academy21-heading>p{font-size:17px;margin-bottom:0}
+.academy21-welcome{text-align:center;padding:4px 8px 24px}.academy21-brand-house{display:block;width:112px;height:112px;object-fit:contain;margin:0 auto 15px}
+.academy21-welcome p{max-width:470px;margin:0 auto;font-size:18px}
+.academy21-menu-card{display:flex;align-items:center;gap:19px;width:100%;min-height:135px;border:1px solid #cde4fa;border-radius:25px;background:linear-gradient(135deg,#e7f4ff,#f7fbff);color:#0766b9;padding:24px;text-align:left;box-shadow:0 5px 13px #0b589010}
+.academy21-menu-icon{width:60px;height:60px;flex:none}.academy21-menu-icon svg{width:100%;height:100%}
+.academy21-menu-card strong{display:block;font-size:23px;line-height:1.2;margin:0 0 9px}.academy21-menu-card small{display:block;font-size:17px;line-height:1.4;color:#446985}
+.academy21-primary,.academy21-secondary,.academy21-library-tabs button{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid #0669c4;border-radius:14px;padding:12px 17px;min-height:46px;font-size:17px;font-weight:700;line-height:1.3;text-decoration:none;cursor:pointer}
+.academy21-primary{color:#fff!important;background:#0669c4}.academy21-primary:hover{background:#0456a7}
+.academy21-secondary,.academy21-library-tabs button{color:#075eac;background:#eef7ff;border-color:#c1ddf6}.academy21-secondary:hover,.academy21-library-tabs button:hover{background:#e0f0ff}
+.academy21 button:focus-visible,.academy21 a:focus-visible,.academy21 input:focus-visible,.academy21 select:focus-visible,.academy21 summary:focus-visible{outline:3px solid #1478d1;outline-offset:4px}
+.academy21-library-tabs{display:flex;gap:10px;margin-bottom:22px}.academy21-library-tabs button{flex:1}
+.academy21-library-tabs .is-active{background:#0669c4;border-color:#0669c4;color:#fff}
+.academy21-filters{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(115px,.7fr) minmax(150px,1fr);gap:14px;margin-bottom:18px}
+.academy21-filters label{display:flex;flex-direction:column;gap:8px;min-width:0;font-size:16px;font-weight:700;color:#28577e}
+.academy21-filters input,.academy21-filters select{width:100%;min-width:0;min-height:48px;padding:11px 13px;border:1.5px solid #bfdbf5;border-radius:13px;background:#fff;color:#163e63;font:inherit;font-size:17px;line-height:1.3}
+.academy21-filters select{padding-right:27px}.academy21-filters input::placeholder{color:#617e96;opacity:1}
+.academy21-result-count{font-size:15px!important;margin:0 0 14px!important;color:#58748c!important}
+.academy21-cards{display:grid;gap:22px}.academy21-publication{min-width:0;border:1px solid #d2e7fa;border-radius:25px;background:#fff;overflow:hidden;box-shadow:0 5px 15px #0c518b09}
+.academy21-cover{display:block;width:100%;height:205px;object-fit:cover;background:#eaf3fa}
+.academy21-publication-copy{padding:23px}.academy21-publication h2{font-size:25px;line-height:1.22}.academy21-publication p{font-size:17px;line-height:1.55}
+.academy21 .academy21-edition{font-size:15px;line-height:1.45;color:#577693;margin:0 0 14px}.academy21-publication-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:#5b7790;margin:0 0 19px}
+.academy21-publication .academy21-primary{width:100%}.academy21-empty{border:1px solid #d2e7fa;border-radius:23px;background:#f1f8ff;padding:28px 20px;text-align:center}.academy21-empty h2{font-size:23px}.academy21-empty p{font-size:17px}
+.academy21-library-foot{font-size:15px!important;color:#5e788e!important;margin:22px 0 0!important;line-height:1.5!important}
+.academy21-reader-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:19px}.academy21-reader-controls button{flex:1 1 155px;font-size:16px;padding:11px 13px;min-width:0}
+.academy21-reading-progress{position:sticky;top:7px;z-index:5;background:#fffffff5;border:1px solid #d7e8f7;border-radius:14px;padding:9px 13px;margin:0 0 23px;box-shadow:0 3px 10px #184b7110}
+.academy21-reading-progress label{display:flex;justify-content:space-between;gap:12px;line-height:1.3;font-size:14px;color:#386487}.academy21 progress{display:block;max-width:100%;width:100%;height:8px;margin:8px 0 0;border:0;border-radius:8px;overflow:hidden;accent-color:#0b74ce;background:#dfedf9}
+.academy21 progress::-webkit-progress-bar{background:#dfedf9;border-radius:8px}.academy21 progress::-webkit-progress-value{background:#0b74ce;border-radius:8px}
+.academy21-article-head h1{font-size:clamp(29px,7.2vw,40px);line-height:1.15}.academy21-article-intro{font-size:19px!important;line-height:1.6!important;color:#345a7a!important}.academy21-time{font-size:15px!important;color:#5c7992!important}
+.academy21-reader-cover{width:100%;max-height:320px;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:20px;margin:18px 0 24px;background:#e9f4fc}
+.academy21-toc{border:1px solid #cce3f9;border-radius:18px;padding:0 17px;margin:0 0 28px;background:#eff7ff}.academy21-toc summary{font-size:18px;font-weight:700;color:#075eac;cursor:pointer;padding:17px 0;min-height:54px}
+.academy21-toc ol{padding-left:24px;margin:0 0 15px}.academy21-toc li{padding:3px 0;color:#31648e}.academy21-toc button{border:0;background:transparent;color:#075eac;font:inherit;font-size:17px;line-height:1.45;text-align:left;min-height:44px;padding:7px 3px;text-decoration:underline;text-underline-offset:3px}
+.academy21-article-body{max-width:740px;margin:0 auto}.academy21-article-section{margin:0 0 34px;scroll-margin-top:85px;outline:none}.academy21-article-section>h2{font-size:25px;line-height:1.25;margin-bottom:16px}
+.academy21-article-body p,.academy21-article-body li{font-size:18px;line-height:1.75;color:#344f68}.academy21-article-body p{margin:0 0 18px}.academy21-article-body ul,.academy21-article-body ol{padding-left:25px;margin:0 0 21px}.academy21-article-body li{padding:3px 0}
+.academy21-article-body figure{margin:23px 0}.academy21-article-body figure img{display:block;width:100%;max-height:350px;object-fit:cover;border-radius:18px;background:#e6f1fa}.academy21-article-body figcaption{font-size:14px;line-height:1.5;color:#617b91;margin-top:9px}
+.academy21-article-body .callout{display:block;background:#edf6ff;border:1px solid #d1e6fa;border-left:4px solid #4499e1;border-radius:16px;padding:21px;margin:20px 0;color:#305d82}.academy21-article-body .callout p{font-size:18px;color:#345976;margin-bottom:12px}.academy21-article-body .callout p:last-child{margin-bottom:0}
+.academy21-article-body .tiles{display:grid;grid-template-columns:1fr;gap:15px;margin:20px 0}.academy21-article-body .tile{border:1px solid #d6e8f8;border-radius:17px;padding:20px;background:#f7fbff;color:#345672;font-size:18px;line-height:1.65}.academy21-article-body .tile p{margin-bottom:0}
+.academy21-article-body .n,.academy21-article-body .kicker{display:block;font-size:14px;font-weight:700;color:#4c7393;margin-bottom:9px;letter-spacing:.03em}
+.academy21-article-body .checklist{display:block;border:1px solid #c9e1f7;background:#eef7ff;padding:22px 19px;border-radius:19px;margin:23px 0}.academy21-article-body .checklist h3{margin-bottom:10px}.academy21-article-body .checklist>small{display:block;font-size:15px;line-height:1.5;color:#52708a;margin-bottom:13px}
+.academy21-article-body .checklist label{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.55;padding:10px 0;color:#345976;cursor:pointer}.academy21-article-body input[type=checkbox]{width:22px;height:22px;min-width:22px;margin:4px 0 0;accent-color:#0b74ce;flex-shrink:0}.academy21-article-body #academy-checkcount{margin:11px 0 0}
+.academy21-article-body .scenario{display:flex;gap:14px;border-top:1px solid #c9dff1;padding:20px 0 3px;margin-top:15px}.academy21-article-body .scenario-number{font-size:15px;font-weight:700;color:#337caf;min-width:25px}.academy21-article-body .scenario h4,.academy21-article-body .family-agreement h4{font-size:20px;line-height:1.4;margin:0 0 10px}.academy21-article-body .scenario ul{margin-bottom:8px}
+.academy21-article-body .family-agreement{padding-top:20px;border-top:1px solid #c9dff1;margin-top:17px}.academy21-article-body .agreement-prompt{background:#fff;padding:17px;border-radius:13px}
+.academy21-video{max-width:740px;margin:0 auto 28px;border:1px solid #d1e6fa;border-radius:20px;background:#f0f8ff;padding:24px}.academy21-video h2{font-size:23px}.academy21-video p{font-size:18px}.academy21-video small{display:block;font-size:14px;line-height:1.4;color:#56748d;margin-top:12px}
+.academy21-reader-end{max-width:740px;margin:0 auto;text-align:center;border-top:1px solid #d5e7f6;padding-top:24px}.academy21-reader-end p{font-size:17px}.academy21-reader-end .academy21-primary{width:100%}
+.academy21-large .academy21-article-body p,.academy21-large .academy21-article-body li,.academy21-large .academy21-article-body .tile,.academy21-large .academy21-article-body .checklist label{font-size:21px;line-height:1.8}
+.academy21-house-icon{object-fit:contain;display:block}.family16-home .menu15-tile-label.academy21-tile-label{font-size:clamp(18px,5vw,21px);line-height:1.15}
+@media(min-width:640px){.academy21-cards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.academy21-cover{height:220px}.academy21-publication-copy{padding:24px}.academy21-publication h2{font-size:26px}.academy21-article-body .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:639px){.academy21-filters{grid-template-columns:1fr 1fr}.academy21-search{grid-column:1/-1}.academy21-filters label{font-size:15px}.academy21-filters select{font-size:16px}}
+@media(max-width:359px){.academy21 h1{font-size:26px}.academy21-welcome{padding:0 0 23px}.academy21-brand-house{width:94px;height:94px}.academy21-menu-card{padding:20px 16px;gap:14px}.academy21-menu-icon{width:48px;height:48px}.academy21-menu-card strong{font-size:21px}.academy21-menu-card small{font-size:16px}.academy21-filters{grid-template-columns:1fr}.academy21-search{grid-column:auto}.academy21-publication-copy{padding:20px 17px}.academy21-publication h2{font-size:24px}.academy21-reader-controls{gap:8px}.academy21-reader-controls button{font-size:15px;padding:10px 11px;flex-basis:110px}.academy21-article-head h1{font-size:29px}.academy21-article-body .tile,.academy21-article-body .callout{padding:18px 15px}.academy21-article-body .scenario{gap:10px}.academy21-video{padding:21px 17px}.family16-home .menu15-tile-label.academy21-tile-label{font-size:18px}}
