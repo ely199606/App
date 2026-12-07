@@ -44,7 +44,7 @@ const saveReport=()=>fs.writeFileSync(path.join(out,'browser-report.json'),JSON.
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observeEntry,{once:true});else observeEntry();
  });
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>failedRequests.push({url:r.url().replace(origin,''),error:r.failure()?.errorText}));page.on('response',r=>{if(r.status()>=400)badResponses.push({url:r.url().replace(origin,''),status:r.status()});});
- const waitRoute=async name=>{await page.waitForFunction(route=>document.documentElement.dataset.appPage===route,name);await page.locator('#app').waitFor({state:'visible'});await page.evaluate(()=>document.fonts.ready);await page.locator('.family16-header .family16-school-logo').evaluate(image=>image.decode());await inspectHeader(name);await inspectLayout(name);await inspectMenuStyle(name);};
+ const waitRoute=async name=>{await page.waitForFunction(route=>document.documentElement.dataset.appPage===route,name);await page.locator('#app').waitFor({state:'visible'});await page.evaluate(()=>document.fonts.ready);await page.locator('.family16-header .family16-school-logo').evaluate(image=>image.decode());await assertDockedNav('route entry '+name);await inspectHeader(name);await inspectLayout(name);await inspectMenuStyle(name);};
 
  const inspectedHeaders=new Set();
  const referenceValues='M -160 -25 C 198 320 455 400 690 314 C 815 269 891 207 1101 80 L 1101 270 C 805 466 634 522 444 573 L -160 660 Z;M -160 8 C 198 350 455 360 690 278 C 815 231 891 175 1101 45 L 1101 320 C 805 505 634 565 444 600 L -160 680 Z;M -160 -25 C 198 320 455 400 690 314 C 815 269 891 207 1101 80 L 1101 270 C 805 466 634 522 444 573 L -160 660 Z';
@@ -76,6 +76,28 @@ const saveReport=()=>fs.writeFileSync(path.join(out,'browser-report.json'),JSON.
   if(!inspectedHeaders.has(label)){inspectedHeaders.add(label);report.headerRoutes.push(label);}
  };
 
+
+
+ const assertDockedNav=async label=>{
+  const g=await page.evaluate(()=>{
+   const nav=document.querySelector('.family16-app .mobile-nav'),r=nav.getBoundingClientRect(),s=getComputedStyle(nav),target=nav.querySelector('.menu15-nav-button'),t=target.getBoundingClientRect(),hit=document.elementFromPoint(t.left+t.width/2,t.top+t.height/2);
+   const overlay=[...document.querySelectorAll('.family17-contact-overlay,.celebrate-overlay,.modal')].some(el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');
+   return {width:innerWidth,height:innerHeight,top:r.top,bottom:r.bottom,left:r.left,right:r.right,navWidth:r.width,position:s.position,radius:parseFloat(s.borderTopLeftRadius),visibility:s.visibility,display:s.display,opacity:Number(s.opacity),hit:!!hit&&nav.contains(hit),overlay};
+  });
+  const expectedWidth=Math.min(g.width,680),expectedLeft=(g.width-expectedWidth)/2;
+  assert.equal(g.position,'fixed','Navigation stays fixed to the viewport: '+label);assert(g.top>=0,'Navigation is actually on screen before any scroll: '+label);assert(Math.abs(g.bottom-g.height)<=1,'Navigation touches the safe viewport bottom: '+label);
+  assert(Math.abs(g.navWidth-expectedWidth)<=1&&Math.abs(g.left-expectedLeft)<=1,'Navigation uses the centred viewport width, independent of its document containing block: '+label);assert.equal(g.radius,0,'Navigation has no floating outer corners: '+label);assert.equal(g.visibility,'visible');assert.notEqual(g.display,'none');assert(g.opacity>.9);
+  if(!g.overlay)assert(g.hit,'The navigation is painted and hit-testable at its viewport position, rather than clipped by an ancestor: '+label);
+ };
+ const inspectDockedScroll=async label=>{
+  await assertDockedNav(label+' before scrolling');
+  const maximum=await page.evaluate(()=>Math.max(0,document.documentElement.scrollHeight-innerHeight));
+  if(maximum>40){
+   await page.evaluate(top=>window.scrollTo(0,top),Math.round(maximum*.45));await page.waitForTimeout(40);await assertDockedNav(label+' mid-document');
+   await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await page.waitForTimeout(40);await assertDockedNav(label+' document end');
+  }
+  await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(40);await assertDockedNav(label+' back at the top');
+ };
 
  const inspectLayout=async route=>{
   const layout=await page.evaluate(()=>{
@@ -156,12 +178,13 @@ const saveReport=()=>fs.writeFileSync(path.join(out,'browser-report.json'),JSON.
  const academy=async()=>{await home();await page.locator('.menu15-tile[data-page="academia"]').click();await waitRoute('academia');await inspectAcademia();};
  const bank=async()=>{await academy();await page.locator('[data-academy-action="bank"]').click();await waitRoute('boletines');};
  const read=async id=>{await page.locator(`[data-academy-action="open"][data-academy-id="${id}"]`).click();await waitRoute('boletin');};
- const shot=async(name,fullPage=false)=>{await page.screenshot({path:path.join(out,name),fullPage});report.screenshots.push(name);};
+ const shot=async(name,fullPage=false)=>{await page.waitForFunction(()=>!document.querySelector('.academy23-enter,.academy23-card-enter'),undefined,{polling:50,timeout:2000});if(await page.locator('#app').isVisible())await assertDockedNav('before screenshot '+name);await page.screenshot({path:path.join(out,name),fullPage});report.screenshots.push(name);};
  const noOverflow=async label=>{assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.body.scrollWidth<=innerWidth+1),'No horizontal overflow: '+label);};
  const navClear=async label=>{
+  await assertDockedNav(label+' before clearance scroll');
   await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
   const g=await page.evaluate(()=>{const nav=document.querySelector('.mobile-nav').getBoundingClientRect();const nodes=[...document.querySelectorAll('.page-content button,.page-content a,.page-content input,.page-content select,.page-content summary')].filter(el=>{if(!el.getClientRects().length)return false;for(let p=el.parentElement;p&&p!==document.body;p=p.parentElement){if(p.tagName==='DETAILS'&&!p.open&&!p.querySelector(':scope > summary')?.contains(el))return false;}return true;});const final=nodes.at(-1)?.getBoundingClientRect();return {nav:{top:nav.top,bottom:nav.bottom},bottom:final?.bottom,height:innerHeight};});
-  assert(g.nav.top>=0&&g.nav.bottom<=g.height+1,'Navigation inside viewport: '+label);assert(g.bottom<=g.nav.top+2,'Final control can scroll clear of navigation: '+label);await page.evaluate(()=>window.scrollTo(0,0));
+  await assertDockedNav(label+' after clearance scroll');assert(g.nav.top>=0&&g.nav.bottom<=g.height+1,'Navigation inside viewport: '+label);assert(g.bottom<=g.nav.top+2,'Final control can scroll clear of navigation: '+label);await page.evaluate(()=>window.scrollTo(0,0));
  };
  await page.goto(origin,{waitUntil:'networkidle'});await waitRoute('inicio');
  const welcomeInitial=await page.evaluate(()=>window.AppSchoolingWelcome24.status());assert(welcomeInitial.visible&&welcomeInitial.cycleSeconds===16&&!welcomeInitial.reducedMotion,'Welcome remains available rather than expiring after first entry');
@@ -202,7 +225,7 @@ const saveReport=()=>fs.writeFileSync(path.join(out,'browser-report.json'),JSON.
  await back('boletines');const savedEntry=await page.evaluate(()=>window.AppSchoolingTransition23.status().entries);await page.locator('[data-academy-action="saved"]').click();assert.equal(await page.locator('.academy21-publication').count(),1);await noFilterReplay(savedEntry,'saved library');await page.reload({waitUntil:'networkidle'});await waitRoute('inicio');await bank();await page.locator('[data-academy-action="saved"]').click();assert.equal(await page.locator('.academy21-publication').count(),1);await read('26');assert(await page.locator('[data-academy-check]').first().isChecked());assert(await page.locator('.academy21-reader').evaluate(el=>el.classList.contains('academy21-large')));check('Bookmarks, larger text and commitments survive application reload');
  await back('boletines');await page.locator('[data-academy-action="all"]').click();await read('14');assert.equal(await page.locator('.academy21-article-section').count(),5);assert.equal(await page.locator('.academy21-video a').getAttribute('href'),'https://www.youtube.com/watch?v=fb506ebswb8');await back('boletines');await back('academia');await back('inicio');check('Second bulletin includes its five supplied sections; internal Back returns reader → bank → Academia → home');
  for(const [width,height] of [[320,568],[390,760],[412,915],[768,1024],[844,390]]){
-  await page.setViewportSize({width,height});await home();await noOverflow('home '+width);await navClear('home '+width);await bank();await page.locator('[data-academy-action="all"]').click();await noOverflow('bank '+width);await navClear('bank '+width);await read('14');await noOverflow('reader '+width);await navClear('reader '+width);report.viewports.push({width,height});if(width===320)await shot('reader-320.png');
+  await page.setViewportSize({width,height});await home();await noOverflow('home '+width);await navClear('home '+width);await bank();await page.locator('[data-academy-action="all"]').click();await noOverflow('bank '+width);await navClear('bank '+width);await inspectDockedScroll('bulletin bank '+width);await read('14');await noOverflow('reader '+width);await navClear('reader '+width);await inspectDockedScroll('bulletin reader '+width);report.viewports.push({width,height});if(width===320)await shot('reader-320.png');
  }check('Home, library and reader stay within five phone/tablet/landscape viewports, with last controls clear of fixed navigation');
  await page.setViewportSize({width:390,height:760});await home();await page.locator('.menu15-tile[data-page="examenes"]').click();await waitRoute('examenes');assert.equal(await page.locator('.family16-exam-option').count(),4);assert.equal(await page.locator('.family16-exam-option[open]').count(),0,'Exams start with four compact closed options');
  await shot('examenes-closed-390.png');await page.locator('.family17-school-help[data-school-help]').click();const contact=page.locator('.family17-contact-dialog');await contact.waitFor({state:'visible'});const contactStyle=await contact.evaluate(dialog=>{const css=getComputedStyle(dialog);return {background:css.backgroundColor,gradient:css.backgroundImage,headings:[...dialog.querySelectorAll('h1,h2,h3')].map(el=>getComputedStyle(el).color),links:[...dialog.querySelectorAll('.family17-contact-link')].map(el=>{const style=getComputedStyle(el);return {href:el.getAttribute('href'),background:style.backgroundColor,gradient:style.backgroundImage,color:style.color,radius:parseFloat(style.borderTopLeftRadius),borderWidth:parseFloat(style.borderTopWidth),borderColor:style.borderTopColor,labels:[...el.querySelectorAll('strong,span')].map(node=>getComputedStyle(node).color)};})};});assert.equal(contactStyle.background,'rgb(255, 255, 255)','Manzanín contact dialog is white outside the app container');assert(whiteGradient(contactStyle.gradient));assert(contactStyle.headings.length>0);for(const color of contactStyle.headings)assert.equal(color,'rgb(48, 51, 62)','Contact headings use dark gray');assert.deepEqual(contactStyle.links.map(link=>link.href),['https://colegiovirtualdechile.cl/','tel:6006560060'],'Contact channels keep their real school URL and phone');for(const link of contactStyle.links){assert.equal(link.background,'rgb(255, 255, 255)');assert(whiteGradient(link.gradient));assert.equal(link.color,'rgb(48, 51, 62)');for(const color of link.labels)assert.equal(color,'rgb(48, 51, 62)');assert(link.radius>=24,'Contact links are rounded capsules');assert(link.borderWidth>=1);const channels=link.borderColor.match(/[\d.]+/g).slice(0,3).map(Number);assert(Math.min(...channels)>=180&&Math.max(...channels)<=245&&Math.max(...channels)-Math.min(...channels)<=16,'Contact links have gray borders');}await shot('contacto-manzanin-390.png');await contact.locator('[data-school-close]').click();await contact.waitFor({state:'detached'});assert.equal(await page.locator('.family17-contact-overlay').count(),0);assert(await page.evaluate(()=>document.activeElement?.matches('[data-school-help]')),'Closing help restores focus to Manzanín');check('Manzanín opens white contact help with two white/gray capsules for the official website and telephone, and closes correctly');
