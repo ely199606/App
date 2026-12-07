@@ -1,0 +1,67 @@
+/* The timer's hit area and text share the blue ring's real, responsive centre. */
+.family16-app .family17-pomodoro-content .focus-panel{min-width:0}
+.family16-app .family17-pomodoro-content .focus-visual .focus-dial-shell{padding:8px 4px 0;min-width:0}
+.family16-app .family17-pomodoro-content .focus-garden-lines{display:none}
+.family16-app .family17-pomodoro-content .focus-visual .focus-dial{
+  position:relative;isolation:isolate;container-type:inline-size;
+  width:min(264px,100%);height:auto;aspect-ratio:1;
+  margin:8px auto 16px;padding:0;min-width:0;
+}
+.family16-app .family17-pomodoro-content .focus-dial>.focus-dial-svg{
+  position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;
+  pointer-events:none;transform:rotate(-90deg);
+}
+.family16-app .family17-pomodoro-content .focus-visual .focus-dial>.focus-dial-button{
+  position:absolute;left:8%;top:8%;right:auto;bottom:auto;
+  width:84%!important;height:84%!important;max-width:none!important;max-height:none;
+  min-width:0;min-height:0;margin:0;padding:6px;border:0;box-sizing:border-box;
+  border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;gap:clamp(2px,1.4cqw,4px);overflow:visible;
+  background:#fff!important;color:#30333e;line-height:1.2;text-align:center;
+  box-shadow:inset 0 0 0 1px #e4e6eb;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.family16-app .family17-pomodoro-content .focus-visual .focus-dial>.focus-dial-button:focus-visible{
+  outline:3px solid #0054ac;outline-offset:2px;
+}
+.family16-app .family17-pomodoro-content .focus-dial-button>*{
+  position:static;flex:0 0 auto;min-width:0;margin:0;box-sizing:border-box;
+}
+.family16-app .family17-pomodoro-content .focus-dial-button .focus-dial-book{
+  width:24px;height:19px;
+  width:clamp(18px,10.5cqw,28px);height:clamp(15px,8.3cqw,22px);
+  line-height:0;color:#0054ac;
+}
+.family16-app .family17-pomodoro-content .focus-dial-button .focus-dial-book svg{display:block;width:100%;height:100%}
+.family16-app .family17-pomodoro-content .focus-visual .focus-dial .dial-state{
+  display:flex;align-items:center;justify-content:center;gap:4px;max-width:75%;
+  max-width:75cqw;font-size:13px;font-size:clamp(11px,6.3cqw,14px);
+  line-height:1.2;white-space:nowrap;color:#30333e;
+}
+.family16-app .family17-pomodoro-content .focus-dial-button .dial-state-dot{
+  width:5px;height:5px;flex:0 0 5px;background:#0054ac;
+}
+.family16-app .family17-pomodoro-content .focus-visual .focus-dial .dial-time{
+  display:block;max-width:100%;font-family:Arial,Helvetica,sans-serif;
+  font-size:40px;font-size:clamp(32px,18cqw,48px);font-weight:700;
+  font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.02em;
+  white-space:nowrap;color:#30333e;
+}
+.family16-app .family17-pomodoro-content .focus-dial-button .focus-time-caption{
+  display:block;font-size:12px;font-size:clamp(10px,5.5cqw,12px);
+  line-height:1.2;margin:0;max-width:74%;max-width:74cqw;color:#626773;
+}
+.family16-app .family17-pomodoro-content .focus-visual .focus-dial .dial-prompt{
+  display:block;width:auto;max-width:72%;max-width:72cqw;
+  padding:3px 8px;border:1px solid #d8dce3;border-radius:99px;background:#fff;
+  font-size:12px;font-size:clamp(10px,5.7cqw,13px);font-weight:700;
+  line-height:1.16;text-align:center;margin:0;color:#30333e;
+  white-space:normal;overflow-wrap:normal;word-break:normal;
+}
+.family16-app .family17-pomodoro-content .focus-visual .focus-dial .dial-track{stroke:#e4e6eb;stroke-width:8}
+.family16-app .family17-pomodoro-content .focus-visual .focus-dial .dial-progress,
+.family16-app .family17-pomodoro-content .focus-visual .focus-dial[data-phase=pausa] .dial-progress{stroke:#0054ac;stroke-width:8}
+@media(prefers-reduced-motion:reduce){
+  .family16-app .family17-pomodoro-content .focus-dial .dial-progress,
+  .family16-app .family17-pomodoro-content .dial-state-dot{animation:none;transition:none}
+}
