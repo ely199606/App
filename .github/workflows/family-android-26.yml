@@ -205,7 +205,8 @@ jobs:
           NODE_PATH="$CI_TOOLS_DIR/node_modules" node base/family26/check_access26.cjs --project "$PROJECT_DIR" --out "$RUNNER_TEMP/manzanin-ui-qa/access"
           NODE_PATH="$CI_TOOLS_DIR/node_modules" node base/family26/check_ui26.cjs --project "$PROJECT_DIR" --out "$RUNNER_TEMP/manzanin-ui-qa/interactions"
           cp "$RUNNER_TEMP/manzanin-ui-qa/browser-report.json" "$PROJECT_DIR/qa/browser-report.json"
-          cp "$RUNNER_TEMP/manzanin-ui-qa/access/report.json" "$PROJECT_DIR/qa/access-report.json"
+          cp "$RUNNER_TEMP/manzanin-ui-qa/access/privacy-report.json" "$PROJECT_DIR/qa/access-report.json"
+          cp "$RUNNER_TEMP/manzanin-ui-qa/interactions/interaction-report.json" "$PROJECT_DIR/qa/interaction-report.json"
 
       - name: Guardar evidencia visual incluso si falla la comprobacion
         if: ${{ always() && steps.ui.outcome != 'skipped' }}
