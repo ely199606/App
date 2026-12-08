@@ -1,0 +1,211 @@
+{
+  "purpose": "Ampliar orientaciones de exámenes libres en APK 2.7 a partir del curso aportado; conservar menús desplegables y enlaces oficiales.",
+  "checked_on": "2026-12-08",
+  "source_archive_sha256": "e09594235e9834994733e405483f7cd5c65bc11e62630291d567d4be7c1e2be8",
+  "source_files": [
+    {
+      "file": "CURSO INTRODUCTORIO AL EJERCICIO DEL HOMESCHOOL Y LINEAMIENTOS PARA EL PROCESO DE EXAMINACIÓN /MÓDULO N°005.docx",
+      "sha256": "fcf011139441064637175f7a59dab95d8671f455794fa486bd34c17a4adc495f",
+      "bytes": 217675,
+      "text_file": "texts/MÓDULO N°005.txt",
+      "text_chars": 8470
+    },
+    {
+      "file": "CURSO INTRODUCTORIO AL EJERCICIO DEL HOMESCHOOL Y LINEAMIENTOS PARA EL PROCESO DE EXAMINACIÓN /ANEXOS DE APOYO.docx",
+      "sha256": "76d2102cc5fbb2f9b010ab3ffb461981753051caaa0b3b87aeb1b0b68fd3a816",
+      "bytes": 128300,
+      "text_file": "texts/ANEXOS DE APOYO.txt",
+      "text_chars": 9398
+    },
+    {
+      "file": "CURSO INTRODUCTORIO AL EJERCICIO DEL HOMESCHOOL Y LINEAMIENTOS PARA EL PROCESO DE EXAMINACIÓN /EVALUACION FINAL DEL CURSO.docx",
+      "sha256": "6c9ba5de41b52e612283c6e2498ef5c34821bafec20c5d3ddc674f187a28191f",
+      "bytes": 122319,
+      "text_file": "texts/EVALUACION FINAL DEL CURSO.txt",
+      "text_chars": 31113
+    },
+    {
+      "file": "CURSO INTRODUCTORIO AL EJERCICIO DEL HOMESCHOOL Y LINEAMIENTOS PARA EL PROCESO DE EXAMINACIÓN /MÓDULO N°001.docx",
+      "sha256": "2a3cf3e20540d3ef7ac331a89ce86fb294a41cff719acd31d6e2cf456fbc40fe",
+      "bytes": 213644,
+      "text_file": "texts/MÓDULO N°001.txt",
+      "text_chars": 4236
+    },
+    {
+      "file": "CURSO INTRODUCTORIO AL EJERCICIO DEL HOMESCHOOL Y LINEAMIENTOS PARA EL PROCESO DE EXAMINACIÓN /MÓDULO N°004.docx",
+      "sha256": "9d4e07fbbb405146e27f5c867f172c89c11932e098ff687a2016de6fa948cc4d",
+      "bytes": 215021,
+      "text_file": "texts/MÓDULO N°004.txt",
+      "text_chars": 4530
+    },
+    {
+      "file": "CURSO INTRODUCTORIO AL EJERCICIO DEL HOMESCHOOL Y LINEAMIENTOS PARA EL PROCESO DE EXAMINACIÓN /MÓDULO N°003.docx",
+      "sha256": "f0c21d2057d731e730bf48d18e585ffb1fecee5ff3468e20dd0975981da36bca",
+      "bytes": 159729,
+      "text_file": "texts/MÓDULO N°003.txt",
+      "text_chars": 6438
+    },
+    {
+      "file": "CURSO INTRODUCTORIO AL EJERCICIO DEL HOMESCHOOL Y LINEAMIENTOS PARA EL PROCESO DE EXAMINACIÓN /COMPROBANTE DE AUTORIZACIÓN PARA RENDIR EXÁMENES DE VALIDACIÓN DE ESTUDIOS.pdf",
+      "sha256": "782f49e9aacb3e8f7206ae316efd5cba1f8b509ca9a739d3c1f777f3d9f869a5",
+      "bytes": 166560,
+      "text_file": "texts/COMPROBANTE DE AUTORIZACIÓN PARA RENDIR EXÁMENES DE VALIDACIÓN DE ESTUDIOS-pdf.txt",
+      "text_chars": 1
+    },
+    {
+      "file": "CURSO INTRODUCTORIO AL EJERCICIO DEL HOMESCHOOL Y LINEAMIENTOS PARA EL PROCESO DE EXAMINACIÓN /ANEXOS DE APOYO.pdf",
+      "sha256": "c91667dd12ae5c5abe66b87e0cb4705b50b58a50429f0f24786fdf7704727e61",
+      "bytes": 213173,
+      "text_file": "texts/ANEXOS DE APOYO-pdf.txt",
+      "text_chars": 5464
+    },
+    {
+      "file": "CURSO INTRODUCTORIO AL EJERCICIO DEL HOMESCHOOL Y LINEAMIENTOS PARA EL PROCESO DE EXAMINACIÓN /MÓDULO N°002.docx",
+      "sha256": "e93c0022d639e40c6e5ee0af945c843b6132ff523863cae6af857946373207ed",
+      "bytes": 219957,
+      "text_file": "texts/MÓDULO N°002.txt",
+      "text_chars": 11188
+    },
+    {
+      "file": "CURSO INTRODUCTORIO AL EJERCICIO DEL HOMESCHOOL Y LINEAMIENTOS PARA EL PROCESO DE EXAMINACIÓN /EVALUACION FINAL DEL CURSO.pdf",
+      "sha256": "6d6d0951d0af19fceaa1848871a86e7aefa1f495fe864056276fe5d5c4a10aed",
+      "bytes": 290511,
+      "text_file": "texts/EVALUACION FINAL DEL CURSO-pdf.txt",
+      "text_chars": 27996
+    },
+    {
+      "file": "CURSO INTRODUCTORIO AL EJERCICIO DEL HOMESCHOOL Y LINEAMIENTOS PARA EL PROCESO DE EXAMINACIÓN /PROGRAMACIÓN DEL CURSO.docx",
+      "sha256": "a06fb90644b702ffa37785a8c85ddc6dffaa2f21fdffb1c10072cd2570aeda13",
+      "bytes": 218477,
+      "text_file": "texts/PROGRAMACIÓN DEL CURSO.txt",
+      "text_chars": 6385
+    }
+  ],
+  "official_sources": [
+    {
+      "url": "https://www.ayudamineduc.cl/ficha/examenes-libres-menores-de-18-anos-11",
+      "snapshot": "official-sources.json",
+      "role": "Requisitos y procedimiento vigente en ficha oficial"
+    },
+    {
+      "url": "https://ayudamineduc.cl/sites/default/files/cartilla_informativa_menores_de_18_2026_def.pdf",
+      "snapshot": "official-cartilla2026.json",
+      "role": "Derechos y deberes durante la rendición; enfermedad, organización y certificación"
+    }
+  ],
+  "panels": [
+    {
+      "id": "sitio",
+      "title": "Página oficial y calendario vigente",
+      "sources": [
+        "MÓDULO N°001",
+        "MÓDULO N°002",
+        "MÓDULO N°005",
+        "Ayuda Mineduc, apartados 6 y 7"
+      ]
+    },
+    {
+      "id": "informacion",
+      "title": "Qué se valida y quién realiza el trámite",
+      "sources": [
+        "MÓDULO N°001",
+        "Ayuda Mineduc, apartados 1–4,7,9"
+      ]
+    },
+    {
+      "id": "inscripcion",
+      "title": "Inscripción paso a paso",
+      "sources": [
+        "MÓDULO N°002",
+        "Ayuda Mineduc, apartados 3,7,10"
+      ]
+    },
+    {
+      "id": "documentos",
+      "title": "Documentos y comprobante de autorización",
+      "sources": [
+        "MÓDULO N°002",
+        "Ayuda Mineduc, apartado 3 y 10"
+      ]
+    },
+    {
+      "id": "nee",
+      "title": "Inscripción y apoyos para estudiantes con NEE",
+      "sources": [
+        "MÓDULO N°003",
+        "Ayuda Mineduc, apartado 5"
+      ]
+    },
+    {
+      "id": "preparacion",
+      "title": "Preparar los aprendizajes con los temarios",
+      "sources": [
+        "MÓDULO N°004",
+        "Ayuda Mineduc, apartados 11–12"
+      ]
+    },
+    {
+      "id": "rendicion",
+      "title": "Coordinar y preparar la rendición",
+      "sources": [
+        "MÓDULO N°005",
+        "Ayuda Mineduc, apartados 13–14 y cartilla 2026"
+      ]
+    },
+    {
+      "id": "resultados",
+      "title": "Resultados, recorrección y certificados",
+      "sources": [
+        "MÓDULO N°005",
+        "Ayuda Mineduc, apartados 15–17"
+      ]
+    },
+    {
+      "id": "contacto",
+      "title": "Canales de contacto Mineduc",
+      "sources": [
+        "ANEXOS DE APOYO",
+        "Ayuda Mineduc, apartado más información"
+      ]
+    }
+  ],
+  "excluded_from_public_app": [
+    "Escaneo del comprobante de autorización: contiene datos de una persona menor de edad aunque hay difuminado parcial.",
+    "Evaluación final del curso y sus respuestas: material de evaluación; no solicitado como funcionalidad.",
+    "Listados regionales de examinadores 2024: sustituir por la página oficial vigente."
+  ],
+  "corrections": [
+    {
+      "topic": "Vigencia de certificados NEE",
+      "course": "Mínimo un año",
+      "official_page": "Mínimo dos años",
+      "implementation": "Texto actualizado según ficha oficial consultada, con referencia a condiciones vigentes."
+    },
+    {
+      "topic": "Recorrección",
+      "course": "Solicitud en tres días hábiles, sin condiciones de resultado o nota.",
+      "official_page": "Excepcional: resultado final de reprobación, asignatura entre 3.0 y 3.9 y plazo improrrogable de tres días hábiles.",
+      "implementation": "Se incorporan todas las condiciones, sin presentarla como nueva evaluación."
+    },
+    {
+      "topic": "Resultados y certificados",
+      "course": "Resultados a partir de diez días hábiles; certificados a partir de quince.",
+      "official_page": "Fechas específicas por cada período 2026.",
+      "implementation": "Vínculos a consulta/calendario oficial; no se publican plazos genéricos como promesa."
+    },
+    {
+      "topic": "Curso por edad",
+      "course": "Tabla de edad al 31 de marzo.",
+      "official_page": "Además considera continuidad, interrupción, reprobación y trayectoria adelantada.",
+      "implementation": "Explicar revisión de trayectoria y casos presenciales, evitando asignar automáticamente un curso con la tabla."
+    },
+    {
+      "topic": "Textos digitales",
+      "course": "URL tipo=ee y acceso quince días hábiles después de autorización.",
+      "official_page": "Acceso excepcional tipo=alumno. Cartilla PDF dice que no se entregan recursos digitales.",
+      "implementation": "No garantizar disponibilidad: presentar carácter excepcional y consultar condiciones en portal."
+    }
+  ],
+  "draft_file": "/workspace/dec8/examenes27.js",
+  "working_app_modified": false
+}

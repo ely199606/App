@@ -1,0 +1,55 @@
+/* Reading paragraphs share a justified left and right margin. Controls keep their own alignment. */
+.family16-app .page-content :is(p,li),
+#school-access :is(.access20-intro,.access20-help,.access20-status),
+.privacy26-reading :is(p,li),
+.password26-status{
+  text-align:justify;text-align-last:start;text-justify:inter-word;
+  -webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere;
+}
+.family16-app .page-content :is(h1,h2,h3,h4,h5,h6,summary,button,label,input,select,textarea),
+.family16-app .academy21-toc li,
+.family16-app .academy21-edition,
+.family16-app .academy21-time,
+.family16-app .academy21-result-count,
+.family16-app .academy21-publication-meta,
+.family16-app .focus-dial :is(p,span),
+.privacy26-dialog header p,
+.privacy26-accept-copy,
+.privacy26-version{
+  text-justify:auto;text-align-last:auto;hyphens:manual;
+}
+.family16-app .academy21-toc li,
+.family16-app .academy21-edition,
+.family16-app .academy21-time,
+.family16-app .academy21-result-count,
+.family16-app .academy21-publication-meta{text-align:start}
+/* Crisp, original vector halftone. It reveals the real moving red behind transparent dots. */
+.family16-home .family16-header .header22-wave{
+  -webkit-mask-image:none!important;mask-image:none!important;
+}
+.family16-header::after,.header22-access-hero::after{
+  content:'';position:absolute;z-index:0;left:0;right:0;bottom:-1px;
+  height:24px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2240%22%20viewBox%3D%220%200%2024%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cmask%20id%3D%22cut%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2224%22%20height%3D%2240%22%3E%3Crect%20width%3D%2224%22%20height%3D%2240%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22M0%200h24v5H0Z%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%22-24%22%20cy%3D%227%22%20r%3D%229%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%22-12%22%20cy%3D%227%22%20r%3D%229%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%227%22%20r%3D%229%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%229%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%227%22%20r%3D%229%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%227%22%20r%3D%229%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%227%22%20r%3D%229%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%22-18%22%20cy%3D%2217%22%20r%3D%226%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%22-6%22%20cy%3D%2217%22%20r%3D%226%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2217%22%20r%3D%226%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2217%22%20r%3D%226%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2217%22%20r%3D%226%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2217%22%20r%3D%226%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2217%22%20r%3D%226%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%22-24%22%20cy%3D%2226%22%20r%3D%223.2%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%22-12%22%20cy%3D%2226%22%20r%3D%223.2%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2226%22%20r%3D%223.2%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2226%22%20r%3D%223.2%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2226%22%20r%3D%223.2%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2226%22%20r%3D%223.2%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2226%22%20r%3D%223.2%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%22-18%22%20cy%3D%2234%22%20r%3D%221.1%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%22-6%22%20cy%3D%2234%22%20r%3D%221.1%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2234%22%20r%3D%221.1%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2234%22%20r%3D%221.1%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2234%22%20r%3D%221.1%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2234%22%20r%3D%221.1%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2234%22%20r%3D%221.1%22%20fill%3D%22black%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%200h24v40H0Z%22%20fill%3D%22white%22%20mask%3D%22url%28%23cut%29%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat:repeat-x;background-size:24px 100%;background-position:left bottom;
+  pointer-events:none;user-select:none;
+}
+.family16-home .family16-header::after,.header22-access-hero::after{height:40px}
+.family16-school-logo,.header23-section-name,.home22-greeting{position:relative;z-index:1}
+/* The resource stays local until the family chooses to load the external player. */
+.video27-resource{margin:24px 0;padding:18px;border:1px solid #e0e4e8;border-radius:20px;background:#fbfcfd;min-width:0}
+.video27-resource h2{font-size:21px;line-height:1.25;margin:0 0 9px}
+.video27-source-description{font-size:16px;line-height:1.55;margin:0 0 16px}
+.video27-resource-title{font-size:17px;font-weight:700;line-height:1.4;margin:0 0 15px}
+.video27-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#7d1019;min-width:0;isolation:isolate}
+.video27-frame iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#111}
+.video27-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;border:0;padding:20px;background:linear-gradient(145deg,#9e1720,#bc1b23);color:#fff;font:inherit;font-size:17px;font-weight:700;line-height:1.35;text-align:center;cursor:pointer;overflow:hidden;isolation:isolate}
+.video27-load::before,.video27-load::after{content:'';position:absolute;z-index:-1;width:80%;height:150%;border:1px solid #ffffff35;border-radius:50%;transform:rotate(-28deg);left:-15%;top:-20%}
+.video27-load::after{left:40%;top:20%}
+.video27-play{display:grid;place-items:center;width:62px;height:62px;border:2px solid #ffffffdd;border-radius:50%;background:#ffffff13}
+.video27-play svg{display:block;width:27px;height:27px;fill:#fff;margin-left:4px}
+.video27-load:focus-visible,.video27-external:focus-visible{outline:3px solid #0054ac;outline-offset:4px}
+.video27-privacy,.video27-help{font-size:14px;line-height:1.45;color:#535965;margin:12px 0 0}
+.video27-status:empty{display:none}.video27-status{font-size:14px;line-height:1.45;margin:10px 0 0;color:#30333e}
+.video27-external{display:inline-block;margin-top:12px;color:#0054ac;font:inherit;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:359px){.video27-resource{padding:14px}.video27-load{font-size:16px;padding:14px}.video27-play{width:52px;height:52px}}
+@media(prefers-reduced-motion:reduce){.video27-resource,.video27-frame{scroll-behavior:auto}}
