@@ -55,3 +55,5 @@
 @media(prefers-reduced-motion:reduce){.video27-resource,.video27-frame{scroll-behavior:auto}}
 
 .family27-account-actions{display:flex;flex-direction:column;gap:12px}.family27-account-actions .button{width:100%;min-height:52px;margin:0}.family27-app-info{margin-top:24px;background:#fff;border:1px solid #e1e4e8;border-radius:22px;padding:0 18px}.family27-app-info>summary{font:700 15px/1.4 Arial,Helvetica,sans-serif;min-height:54px;display:flex;align-items:center;cursor:pointer}.family27-app-info>div{padding:6px 0 18px}.privacy26-dialog p,.enrollment27-overlay p,.family27-app-info p,#school-access p{text-align:justify;text-align-last:start;hyphens:auto}.privacy26-dialog header p{font-size:15px}.family27-plan-options{margin-top:20px}.family27-plan-options>summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+
+.family17-contact-dialog p,.modal p,.modal li{text-align:justify;text-align-last:start;hyphens:auto;overflow-wrap:anywhere}
