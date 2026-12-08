@@ -8,17 +8,19 @@ def main():
  project=a.project.resolve();assets=a.assets.resolve();www=project/'app/src/main/assets/www'
  before={f.relative_to(www).as_posix():sha(f) for f in www.rglob('*') if f.is_file()}
  subprocess.run([sys.executable,str(assets/'apply_ui26.py'),'--project',str(project),'--assets',str(assets)],check=True)
- for name in ('privacy26.js','privacy26.css','access20.js'):shutil.copyfile(assets/name,www/name)
+ for name in ('privacy26.js','privacy26.css','access20.js','password26.js','bulletins26.css'):shutil.copyfile(assets/name,www/name)
  native=project/'app/src/main/java/com/ritmocasa/appdemo'
- for name in ('MainActivity.java','SchoolAccess.java','SchoolPrivacy.java','NoticeRuntime.java','ReminderReceiver.java','BootReceiver.java','ResearchTransport.java'):shutil.copyfile(assets/'native'/name,native/name)
+ for name in ('MainActivity.java','SchoolAccess.java','SchoolPrivacy.java','NoticeRuntime.java','ReminderReceiver.java','BootReceiver.java','ResearchTransport.java','SchoolPasswordReset.java'):shutil.copyfile(assets/'native'/name,native/name)
  f=www/'app.js';s=f.read_text();assert "const BUILD='2.5';" in s;f.write_text(s.replace("const BUILD='2.5';","const BUILD='2.6';",1))
  f=native/'MainActivity.java';s=f.read_text();assert 'AppSchoolingAndroid/2.5' in s and 'index.html?build=25' in s;f.write_text(s.replace('AppSchoolingAndroid/2.5','AppSchoolingAndroid/2.6').replace('index.html?build=25','index.html?build=26'))
  f=project/'app/build.gradle';s=f.read_text();s,n=re.subn(r'\bversionCode\s+250\b','versionCode 260',s);assert n==1 and "versionName '2.5.0'" in s;f.write_text(s.replace("versionName '2.5.0'","versionName '2.6.0'",1))
  f=project/'settings.gradle';s=f.read_text();assert 'AppSchooling_Manzanin_2_5' in s;f.write_text(s.replace('AppSchooling_Manzanin_2_5','AppSchooling_Manzanin_2_6'))
  subprocess.run([sys.executable,str(assets/'apply_full_bulletins26.py'),'--project',str(project),'--assets',str(assets)],check=True)
  f=www/'index.html';html=f.read_text();assert 'data-source="privacy26.js"' not in html
+ html=html.replace('</head>','<style data-source="bulletins26.css">\n'+(www/'bulletins26.css').read_text()+'\n</style>\n</head>',1)
  html=html.replace('</head>','<style data-source="privacy26.css">\n'+(www/'privacy26.css').read_text()+'\n</style>\n</head>',1)
  marker='<script data-source="access20.js">';assert html.count(marker)==1
+ html=html.replace(marker,'<script data-source="password26.js">\n'+(www/'password26.js').read_text()+'\n</script>\n'+marker,1)
  html=html.replace(marker,'<script data-source="privacy26.js">\n'+(www/'privacy26.js').read_text()+'\n</script>\n'+marker,1)
  for name in ('app.js','access20.js','academy21.js'):
   pattern=r'(<script\b[^>]*data-source="'+re.escape(name)+r'"[^>]*>)[\s\S]*?(</script>)'

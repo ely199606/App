@@ -246,6 +246,10 @@ public class MainActivity extends Activity implements NoticeRuntime.Listener {
         @JavascriptInterface public void signIn(String email, String password) {
             runOnUiThread(() -> { if (schoolAccess != null) schoolAccess.signIn(email, password); });
         }
+        @JavascriptInterface public void requestPasswordReset(String email) {
+            runOnUiThread(() -> SchoolPasswordReset.request(MainActivity.this, email,
+                status -> dispatch("appschooling:password-reset-status", status)));
+        }
         @JavascriptInterface public void signOut() {
             runOnUiThread(() -> { if (schoolAccess != null) schoolAccess.signOut(); });
         }

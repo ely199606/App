@@ -1,0 +1,7 @@
+/* Long original paragraphs, URLs and separators must fit a phone without changing their content. */
+.academy21-reader,.academy21-article-body,.academy21-article-section{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.academy21-article-body p,.academy21-article-body figure,.academy21-article-body a{max-width:100%;overflow-wrap:anywhere}
+.academy21-article-body img{max-width:100%;height:auto;object-fit:contain}
+.academy21-article-body a{color:#0054ac;text-decoration:underline;text-underline-offset:3px}
+.access20-recover{align-self:flex-start;border:0;background:none;color:#a51922;font:inherit;font-size:16px;font-weight:700;padding:9px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.password26-email{box-sizing:border-box;width:100%;min-height:48px;padding:12px;border:1px solid #b8c8d8;border-radius:12px;font:inherit;margin:9px 0 14px;color:#30333e;background:#fff}.password26-status{font-size:16px;line-height:1.5}.password26-status:empty{display:none}.password26-send,.password26-close{border-radius:13px;padding:12px 18px;min-height:48px;font:inherit;font-weight:700;cursor:pointer}.password26-send{width:100%}.password26-send:disabled{opacity:.6}

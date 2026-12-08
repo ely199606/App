@@ -14,12 +14,12 @@ let browser;
  await context.addInitScript(()=>{
   const version='2026-12-08.1';let account='a',authorized=true;
   const db=()=>JSON.parse(localStorage.getItem('qaPrivacy26')||'{}'),entry=()=>db()[account]||{};
-  window.__privacyCalls=[];window.__usage=[];
+  window.__privacyCalls=[];window.__usage=[];window.__resetRequests=[];
   const status=()=>({configured:true,authorized,usable:authorized&&entry().accepted===version,privacyRequired:authorized&&entry().accepted!==version,privacyVersion:version,researchOptIn:authorized&&entry().research===true,email:account+'@example.invalid',busy:false,error:''});
   const emit=()=>document.dispatchEvent(new CustomEvent('appschooling:access-status',{detail:status()}));
   const save=(value)=>{const d=db();d[account]={...entry(),...value};localStorage.setItem('qaPrivacy26',JSON.stringify(d));emit();};
   window.__privacyAccount=id=>{account=id;authorized=true;emit();};
-  window.AppSchoolingNative={getAccessStatus:()=>JSON.stringify(status()),getPrivacyStatus:()=>JSON.stringify(status()),signIn:()=>{authorized=true;emit();},signOut:()=>{authorized=false;emit();},
+  window.AppSchoolingNative={requestPasswordReset:email=>{window.__resetRequests.push(email);document.dispatchEvent(new CustomEvent('appschooling:password-reset-status',{detail:{busy:false,success:true,message:'Si el correo corresponde a una cuenta registrada, recibirá un enlace. Revise correo no deseado.'}}));},getAccessStatus:()=>JSON.stringify(status()),getPrivacyStatus:()=>JSON.stringify(status()),signIn:()=>{authorized=true;emit();},signOut:()=>{authorized=false;emit();},
    acceptPrivacy:(v,r)=>{window.__privacyCalls.push({type:'accept',version:v,research:r});if(v===version)save({accepted:v,research:r===true});},
    declinePrivacy:()=>{window.__privacyCalls.push({type:'decline'});authorized=false;emit();},
    setResearchConsent:r=>{window.__privacyCalls.push({type:'research',value:r});if(!r)window.__usage=[];save({research:r===true});},
@@ -40,6 +40,7 @@ let browser;
  await page.screenshot({path:path.join(out,'privacy-first-use-390.png')});
  await page.keyboard.press('Escape');assert.equal(await page.locator('.privacy26-dialog').isVisible(),true,'Mandatory notice cannot silently dismiss');
  await page.locator('[data-privacy26="decline"]').click();await page.locator('#school-access').waitFor({state:'visible'});assert.equal(await page.locator('#app').isVisible(),false);assert.equal(await page.locator('.privacy26-dialog').count(),0);report.checks.push('No acepto returns to sign-in and does not grant access.');
+ await page.locator('[data-school-recover]').click();await page.locator('.password26-overlay').waitFor();await page.locator('#password26-email').fill('family@example.invalid');await page.locator('.password26-send').click();await page.waitForFunction(()=>window.__resetRequests.length===1);assert.match(await page.locator('.password26-status').textContent(),/Si el correo/);assert.equal(await page.locator('.password26-send').isDisabled(),true);await page.evaluate(()=>window.AppSchoolingAccess.back());assert.equal(await page.locator('.password26-overlay').count(),0);assert.equal(await page.locator('#app').isVisible(),false);report.checks.push('Forgot password requests one email, shows a generic confirmation and returns to sign-in without granting access.');
  await page.locator('#access20-email').fill('a@example.invalid');await page.locator('#access20-password').fill('fixture-password');await page.locator('.access20-submit').click();await page.locator('.privacy26-dialog').waitFor();
  await page.locator('[data-privacy26="accept"]').click();await page.locator('#app').waitFor({state:'visible'});
  assert.equal(await page.locator('.privacy26-dialog').count(),0);assert.deepEqual(await page.evaluate(()=>window.__privacyCalls.find(x=>x.type==='accept')), {type:'accept',version:'2026-12-08.1',research:false});
