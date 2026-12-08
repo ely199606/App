@@ -46,7 +46,7 @@ let browser;
  await page.locator('[data-action="go"][data-page="recursos"]').first().click();await page.waitForFunction(()=>document.documentElement.dataset.appPage==='recursos');
  assert.deepEqual(await page.evaluate(()=>window.__usage),[]);report.checks.push('Acceptance without research grants core access and records no research.');
  await page.reload();await page.locator('#app').waitFor({state:'visible'});assert.equal(await page.locator('.privacy26-dialog').count(),0);report.checks.push('Same-account persisted acknowledgment is reused after reload.');
- await page.locator('[data-action="go"][data-page="ajustes"]').first().click();await page.locator('[data-privacy26="review"]').click();await page.locator('.privacy26-dialog').waitFor();assert.equal(await page.locator('#privacy26-research').isChecked(),false);
+ await page.locator('[data-action="go"][data-page="ajustes"]').first().click();await page.locator('.privacy26-settings [data-privacy26="review"]').click();await page.locator('.privacy26-dialog').waitFor();assert.equal(await page.locator('#privacy26-research').isChecked(),false);
  await page.locator('#privacy26-research').check();await page.locator('[data-privacy26="accept"]').click();
  await page.locator('[data-action="go"][data-page="inicio"]').first().click();await page.locator('[data-action="go"][data-page="recursos"]').first().click();await page.waitForFunction(()=>window.__usage.includes('section_recursos'));
  const usage=await page.evaluate(()=>window.__usage);assert(usage.every(x=>/^(section_(examenes|avisos|academia|boletines|planner|recursos|estrategias|familia|ajustes)|strategy_open|bulletin_open)$/.test(x)));report.checks.push('Separate explicit opt-in enables strictly named category counts.');
