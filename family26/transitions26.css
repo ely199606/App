@@ -1,0 +1,20 @@
+/* More readable quick links and shorter, gently fading red header. */
+.family16-home .family16-header .header22-wave{
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 96%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 96%);
+}
+.family16-home .home22-label{font-size:clamp(12.5px,3.72vw,19px);line-height:1.16}
+.family16-home .home22-quick-button{padding-left:clamp(12px,4vw,23px)}
+.family16-home .home22-quick-icon{width:clamp(32px,10vw,50px);height:clamp(32px,10vw,50px)}
+
+/* A panel expands with its contents; no suddenly appearing text or clipped buttons. */
+[data-accordion26-enhanced]{box-sizing:border-box}
+[data-accordion26-enhanced][data-accordion26-state="opening"],
+[data-accordion26-enhanced][data-accordion26-state="closing"]{overflow:hidden!important;will-change:height}
+[data-accordion26-enhanced]>summary{touch-action:manipulation}
+.family26-menu-enter{animation:family26-menu-in .32s cubic-bezier(.2,.7,.2,1) both}
+@keyframes family26-menu-in{from{opacity:.3;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .family26-menu-enter{animation:none!important;transform:none!important}
+  [data-accordion26-enhanced]{will-change:auto!important}
+}
