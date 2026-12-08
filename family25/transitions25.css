@@ -1,0 +1,5 @@
+/* The cover keeps its space and gently appears after the local image is ready. */
+.academy25-cover-pending{opacity:0}
+.academy25-cover-enter{animation:academy25-cover-in .48s cubic-bezier(.2,.7,.2,1) both;will-change:opacity,transform}
+@keyframes academy25-cover-in{from{opacity:0;transform:translateY(6px) scale(1.015)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.academy25-cover-pending{opacity:1}.academy25-cover-enter{animation:none!important;transform:none!important}}
