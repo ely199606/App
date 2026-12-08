@@ -38,6 +38,7 @@ public class MainActivity extends Activity implements NoticeRuntime.Listener {
     private SchoolAccess schoolAccess;
     private SchoolEnrollment schoolEnrollment;
     private SchoolVideoDialog schoolVideo;
+    private SchoolNoticeOnboarding noticeOnboarding;
     private ValueCallback<Uri[]> fileCallback;
     private String backupContent;
     private boolean webReady;
@@ -52,6 +53,7 @@ public class MainActivity extends Activity implements NoticeRuntime.Listener {
             status -> dispatch("appschooling:initial-password-status", status),
             () -> { if (schoolAccess != null) schoolAccess.refreshAuthorization(); });
         schoolVideo = new SchoolVideoDialog(this);
+        noticeOnboarding = new SchoolNoticeOnboarding(this);
         researchStatusListener = () -> dispatch("appschooling:privacy-status", SchoolPrivacy.status(this));
         ResearchTransport.setStatusListener(researchStatusListener);
         ResearchTransport.initialize(this);
@@ -213,6 +215,7 @@ public class MainActivity extends Activity implements NoticeRuntime.Listener {
         return schoolAccess != null && schoolAccess.authorized() && SchoolPrivacy.accepted(this);
     }
     private void onSchoolAccessChanged() {
+        if (!hasSchoolAccess() && noticeOnboarding != null) noticeOnboarding.close();
         if (schoolAccess == null) return;
         dispatch("appschooling:access-status", schoolAccess.status());
         if (schoolAccess.passwordChangeRequired() && schoolEnrollment != null)
@@ -223,6 +226,8 @@ public class MainActivity extends Activity implements NoticeRuntime.Listener {
         if (hasSchoolAccess() && webReady) {
             web.evaluateJavascript("if(window.AppSchoolingAvisos){window.AppSchoolingAvisos.syncNative();}", null);
             deliverPendingNotice();
+            if (!schoolAccess.status().optBoolean("busy") && noticeOnboarding != null)
+                noticeOnboarding.offer(() -> new NativeBridge().requestNoticePermission());
         }
     }
 
@@ -297,6 +302,10 @@ public class MainActivity extends Activity implements NoticeRuntime.Listener {
         }
         @JavascriptInterface public String getNoticeStatus() {
             return NoticeRuntime.status(MainActivity.this).toString();
+        }
+        @JavascriptInterface public String getNoticeOnboardingStatus() { return noticeOnboarding == null ? "{}" : noticeOnboarding.status().toString(); }
+        @JavascriptInterface public void offerNoticePermission() {
+            runOnUiThread(() -> { if(hasSchoolAccess() && noticeOnboarding != null)noticeOnboarding.offer(() -> new NativeBridge().requestNoticePermission()); });
         }
         @JavascriptInterface public void requestNoticePermission() {
             if (!hasSchoolAccess()) return;
@@ -397,14 +406,18 @@ public class MainActivity extends Activity implements NoticeRuntime.Listener {
     }
     @Override protected void onResume() {
         super.onResume();
+        if (noticeOnboarding != null) noticeOnboarding.resume();
         if (schoolVideo != null) schoolVideo.resume();
         if (schoolAccess != null) schoolAccess.restore();
         ResearchTransport.schedule(this);
         NoticeRuntime.setForeground(true);
         NoticeRuntime.initialize(this);
         onNoticeStatusChanged();
+        if (hasSchoolAccess() && webReady && !schoolAccess.status().optBoolean("busy") && noticeOnboarding != null)
+            noticeOnboarding.offer(() -> new NativeBridge().requestNoticePermission());
     }
     @Override protected void onPause() {
+        if (noticeOnboarding != null) noticeOnboarding.pause();
         if (schoolVideo != null) schoolVideo.pause();
         NoticeRuntime.setForeground(false);
         super.onPause();
@@ -521,6 +534,7 @@ public class MainActivity extends Activity implements NoticeRuntime.Listener {
         NoticeRuntime.detach(this);
         webReady = false;
         if(web!=null){web.destroy();web=null;}
+        if (noticeOnboarding != null) noticeOnboarding.close();
         super.onDestroy();
     }
 }

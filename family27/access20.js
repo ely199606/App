@@ -20,7 +20,7 @@
   const escapeText = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   function accountCard() {
-    return `<div class="card access20-account"><h2>Tu acceso al colegio</h2><p class="access20-account-email">${escapeText(access.email)}</p>${window.AppSchoolingPrivacy26?.card?.()||''}<button type="button" class="button secondary access20-signout" data-school-signout>Cerrar sesión</button></div>`;
+    return `<div class="card access20-account"><p class="access20-account-email">${escapeText(access.email)}</p><div class="family27-account-actions"><button type="button" class="button" data-action="go" data-page="avisos">Mis avisos</button><button type="button" class="button secondary access20-signout" data-school-signout>Cerrar sesión</button></div></div>`;
   }
 
   function lockInteractions() {
@@ -55,11 +55,13 @@
         window.scrollTo(0, 0);
         document.dispatchEvent(new CustomEvent('appschooling:access-ready'));
         window.AppSchoolingAvisos?.syncNative?.();
+        try { native()?.offerNoticePermission?.(); } catch (_) {}
       }
     } else if (wasAuthorized) {
       document.dispatchEvent(new CustomEvent('appschooling:access-locked'));
     }
     document.querySelectorAll('[data-school-account-host]').forEach(el => el.innerHTML = accountCard());
+    document.querySelectorAll('[data-school-privacy-host]').forEach(el => el.innerHTML = window.AppSchoolingPrivacy26?.card?.() || '');
   }
 
   function sync() {
