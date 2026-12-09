@@ -1,0 +1,24 @@
+/* Only the main welcome header: muted red tones, no white fade or halftone. */
+html[data-family-mode="familias"] .family16-home .family16-header{
+ background:#ad2431!important;isolation:isolate;overflow:hidden;
+}
+.family16-home .family16-header>.header22-wave{display:none!important}
+.family16-home .family16-header::after{content:none!important;display:none!important}
+.family16-home .family16-header::before{
+ content:'';position:absolute;z-index:-1;inset:-24%;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 14% 24%,#cc3c46 0%,#cc3c4600 57%),
+  radial-gradient(ellipse at 84% 78%,#8f1726 0%,#8f172600 63%),
+  linear-gradient(118deg,#b52b38 0%,#a62131 48%,#be3340 100%);
+ transform-origin:center;transform:translate3d(-3%,-2%,0) rotate(-1deg);
+ animation:red-only-home-header28 20s ease-in-out infinite alternate;
+ will-change:transform;
+}
+@keyframes red-only-home-header28{
+ from{transform:translate3d(-3%,-2%,0) rotate(-1deg)}
+ to{transform:translate3d(3%,2%,0) rotate(1deg)}
+}
+html[data-home-header28-paused="true"] .family16-home .family16-header::before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+ .family16-home .family16-header::before{animation:none!important;will-change:auto}
+}
