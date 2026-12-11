@@ -1,0 +1,87 @@
+/* 2.11: one slow, red wave in the approved main header. Dimensions stay unchanged. */
+html[data-family-mode="familias"] .family16-home .family16-header{
+  background:#b91c24!important;
+}
+html[data-family-mode="familias"] .family16-home .family16-header::before{
+  background:#b91c24!important;
+  animation:none!important;
+  transform:none!important;
+  filter:none!important;
+  will-change:auto!important;
+}
+html[data-family-mode="familias"] .family16-home .family16-header>.school31-wave{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  pointer-events:none;
+  user-select:none;
+}
+
+/* The Manzanin help prompt and its dialog use the ordinary app typeface.
+   First-use, privacy and password notices retain their separate formal type. */
+html[data-family-mode="familias"] .family17-school-help,
+html[data-family-mode="familias"] .family17-school-help :is(button,span,strong,p,a),
+html[data-family-mode="familias"] .family17-contact-overlay,
+html[data-family-mode="familias"] .family17-contact-dialog,
+html[data-family-mode="familias"] .family17-contact-dialog *{
+  font-family:Arial,Helvetica,sans-serif!important;
+}
+html[data-family-mode="familias"] .family17-contact-dialog p{
+  text-align:justify;
+  text-align-last:start;
+  hyphens:auto;
+}
+
+/* Only the main study categories are red; their detailed reading stays white. */
+html[data-family-mode="familias"] .family16-app .family16-strategies .family16-group>summary{
+  background-color:#b91c24!important;
+  background-image:none!important;
+  color:#fff!important;
+}
+html[data-family-mode="familias"] .family16-app .family16-strategies .family16-group>summary:hover{
+  background-color:#ac1b23!important;
+}
+html[data-family-mode="familias"] .family16-app .family16-strategies .family16-group>summary .family16-summary-copy{
+  border-left-color:#ffffff66!important;
+}
+html[data-family-mode="familias"] .family16-app .family16-strategies .family16-group>summary :is(strong,small,.family16-group-icon,.family16-chevron,svg.family16-icon){
+  color:#fff!important;
+}
+html[data-family-mode="familias"] .family16-app .family16-strategies .family16-group>summary svg [stroke]:not([stroke="none" i]):not([stroke="transparent" i]){
+  stroke:#fff!important;
+}
+html[data-family-mode="familias"] .family16-app .family16-strategies .family16-group>summary svg [fill]:not([fill="none" i]):not([fill="transparent" i]){
+  fill:#fff!important;
+}
+
+/* Enter only the page's reading panels, never the fixed bottom navigation. */
+html[data-family-mode="familias"] .family16-app .page-content.family26-menu-enter{
+  animation:none!important;
+  transform:none!important;
+  opacity:1!important;
+}
+html[data-family-mode="familias"] .family16-app .page-content>.family31-menu-enter{
+  animation:family31-menu-in .28s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes family31-menu-in{
+  from{opacity:.2;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+/* Academia already applies these classes; improve that existing entry once. */
+html[data-family-mode="familias"] .family16-app .academy23-enter{
+  animation:family31-academy-in .28s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes family31-academy-in{
+  from{opacity:.25;transform:translateY(8px)}
+  to{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-family-mode="familias"] .family16-app :is(.family31-menu-enter,.academy23-enter){
+    animation:none!important;
+    transform:none!important;
+    opacity:1!important;
+  }
+}

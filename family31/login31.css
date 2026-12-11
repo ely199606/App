@@ -1,0 +1,13 @@
+/* Access gates share one active surface; later flex/grid rules must respect hidden. */
+html[data-school-surface] #school-access[hidden],
+html[data-school-surface] #app[hidden],
+html[data-school-surface] .privacy26-overlay[hidden] {
+  display: none !important;
+}
+html[data-school-surface]:not([data-school-surface="app"]) #app {
+  display: none !important;
+}
+html[data-school-surface]:not([data-school-surface="login"]) #school-access {
+  display: none !important;
+}
+#school-access:focus, #app:focus { outline: none; }
