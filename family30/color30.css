@@ -1,0 +1,9 @@
+/* school30-main-red: the supplied red, with a small softly moving tonal variation. */
+html[data-family-mode="familias"] .family16-home .family16-header{
+ background:#b91c24!important;
+ --school30-main-red:#b91c24;
+}
+html[data-family-mode="familias"] .family16-home .family16-header::before{
+ background:radial-gradient(ellipse at 22% 25%,#c3262e55 0%,#c3262e00 63%),linear-gradient(120deg,#b21821 0%,#b91c24 44%,#c02028 72%,#b91c24 100%)!important;
+ filter:brightness(1)!important;
+}
