@@ -1,0 +1,39 @@
+/* A compact school header; every red surface uses the same slow tonal movement. */
+html[data-family-mode="familias"] :is(.family16-header,.header22-access-hero){background:#ab2531!important;position:relative;isolation:isolate;overflow:hidden}
+:is(.family16-header,.header22-access-hero)>.header22-wave{display:none!important}
+:is(.family16-header,.header22-access-hero)::after{content:none!important;display:none!important}
+html[data-family-mode="familias"] :is(.family16-header,.header22-access-hero)::before{
+ content:'';position:absolute;z-index:-1;inset:-24%;pointer-events:none;
+ background:radial-gradient(ellipse at 16% 26%,#c73c47 0%,#c73c4700 58%),radial-gradient(ellipse at 85% 76%,#901d2b 0%,#901d2b00 64%),linear-gradient(118deg,#b22b39,#a32534 48%,#bb3341);
+ animation:school29-red-tones 7.5s ease-in-out infinite alternate!important;
+ transform-origin:center;will-change:transform,filter;
+}
+@keyframes school29-red-tones{
+ from{transform:translate3d(-3%,-2%,0) rotate(-1deg);filter:brightness(.9)}
+ to{transform:translate3d(3%,2%,0) rotate(1deg);filter:brightness(1.08)}
+}
+html[data-family-mode="familias"] .family16-home .family16-header{
+ height:clamp(148px,42vw,180px)!important;min-height:clamp(148px,42vw,180px)!important;
+ justify-content:center!important;gap:6px!important;padding:12px 48px 14px!important;
+}
+.family16-home .family16-school-logo{width:clamp(140px,40vw,166px)!important;max-height:103px!important;object-fit:contain}
+.family16-home .home22-greeting{font-size:18px!important;line-height:1.2!important;letter-spacing:-.25px}
+.family16-home .home22-quick{column-gap:12px!important;row-gap:16px!important}
+.family16-home .home22-quick-button{height:clamp(82px,21.5vw,96px)!important;min-height:clamp(82px,21.5vw,96px)!important;padding:10px 7px!important;gap:6px!important}
+.family16-home .home22-quick-icon{width:clamp(44px,12vw,52px)!important;height:clamp(44px,12vw,52px)!important}
+.family16-home .home22-label{font-size:clamp(16px,4.3vw,18px)!important;line-height:1.17!important;letter-spacing:-.4px!important;padding-left:8px!important;overflow-wrap:normal;word-break:normal}
+/* Formal type for the app's own introductory, consent and access notices. */
+:is(.privacy26-overlay,.password26-overlay,.enrollment27-overlay) :is(h1,h2,h3,p,label,span,strong,button,a){font-family:Georgia,'Times New Roman',serif!important}
+.privacy26-dialog h2{font-size:26px;line-height:1.18}
+.privacy26-reading p{font-size:17px;line-height:1.55;text-align:justify;text-align-last:start;hyphens:auto}
+.privacy26-actions button{font-size:18px;font-weight:700}
+.school29-account-levels{font-size:16px;line-height:1.5;margin:12px 0 18px;text-align:justify;text-align-last:start}
+html[data-school29-motion-paused="true"][data-family-mode="familias"] :is(.family16-header,.header22-access-hero)::before{animation-play-state:paused!important}
+@media(max-width:359px){
+ .family16-home .home22-quick-button{height:auto!important;min-height:116px!important;flex-direction:column;justify-content:center;padding:12px 8px!important;gap:8px!important;border-radius:28px!important}
+ .family16-home .home22-quick-icon{width:46px!important;height:46px!important}
+ .family16-home .home22-label{border-left:0!important;padding-left:0!important;text-align:center;font-size:16px!important;letter-spacing:-.25px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-family-mode="familias"] :is(.family16-header,.header22-access-hero)::before{animation:none!important;will-change:auto;filter:brightness(1);transform:none}
+}

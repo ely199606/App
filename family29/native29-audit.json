@@ -1,0 +1,17 @@
+{
+  "background_delivery_job": true,
+  "no_blocking_auth_inside_fcm_entry": true,
+  "fresh_targeted_claims": true,
+  "uid_scoped_inbox": true,
+  "only_notifies_after_committed_new_revision": true,
+  "pending_uid_recheck_before_delivery": true,
+  "manifest_service_required": "com.ritmocasa.appdemo.NoticeDeliveryJob",
+  "permissions_required": [
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.INTERNET",
+    "android.permission.RECEIVE_BOOT_COMPLETED"
+  ],
+  "pure_jvm_checks": 149,
+  "physical_device_push_tested": false,
+  "production_accounts_or_messages_used": false
+}
