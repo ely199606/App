@@ -16,6 +16,7 @@ const server=http.createServer((req,res)=>{
  res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res);
 });
 let browser;
+const navBaselines=new WeakMap();
 const digest=buffer=>crypto.createHash('sha256').update(buffer).digest('hex');
 const mockNative=()=>{
  const state={configured:true,authorized:true,usable:true,uid:'visual-fixture-31',privacyRequired:false,passwordChangeRequired:false,privacyVersion:'2026-12-08.3',researchOptIn:false,levelsKnown:true,levels:['basico_1','basico_4'],email:'visual-fixture@example.invalid',busy:false,error:''};
@@ -24,16 +25,21 @@ const mockNative=()=>{
 const mainInspect=page=>page.evaluate(()=>{
  const header=document.querySelector('.family16-home .family16-header'),svg=header?.querySelector('.school31-wave'),logo=header?.querySelector('.family16-school-logo');
  const box=element=>{const r=element.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};};
- return{status:window.AppSchoolingVisual31?.status(),header:box(header),logo:box(logo),background:getComputedStyle(header).backgroundColor,beforeAnimation:getComputedStyle(header,'::before').animationName,after:getComputedStyle(header,'::after').display,svgCount:header.querySelectorAll('.school31-wave').length,fill:svg?.querySelector('path')?.getAttribute('fill'),filter:svg?.querySelector('feGaussianBlur')?.getAttribute('stdDeviation'),duration:svg?.querySelector('animate')?.getAttribute('dur'),navTransform:getComputedStyle(document.querySelector('.mobile-nav')).transform,pageTransform:getComputedStyle(document.querySelector('.page-content')).transform,scrollWidth:document.documentElement.scrollWidth};
+ const nav=document.querySelector('.mobile-nav'),navStyle=getComputedStyle(nav),navMatrix=new DOMMatrixReadOnly(navStyle.transform);
+ return{status:window.AppSchoolingVisual31?.status(),header:box(header),logo:box(logo),background:getComputedStyle(header).backgroundColor,beforeAnimation:getComputedStyle(header,'::before').animationName,after:getComputedStyle(header,'::after').display,svgCount:header.querySelectorAll('.school31-wave').length,fill:svg?.querySelector('path')?.getAttribute('fill'),filter:svg?.querySelector('feGaussianBlur')?.getAttribute('stdDeviation'),duration:svg?.querySelector('animate')?.getAttribute('dur'),navTransform:navStyle.transform,navPosition:navStyle.position,navBox:box(nav),navMatrix:{a:navMatrix.a,b:navMatrix.b,c:navMatrix.c,d:navMatrix.d,e:navMatrix.e,f:navMatrix.f},pageTransform:getComputedStyle(document.querySelector('.page-content')).transform,scrollWidth:document.documentElement.scrollWidth};
 });
 async function navigate(page,selector,route){
  // Read the entry in the same renderer task as navigation, without a timing race
  // caused by Playwright's actionability/frame stabilization.
- return page.evaluate(async({selector,route})=>{
+ const result=await page.evaluate(async({selector,route})=>{
   const button=document.querySelector(selector);if(!button)throw Error('Missing menu: '+selector);
   button.click();await Promise.resolve();await Promise.resolve();await Promise.resolve();
   return{route:document.documentElement.dataset.appPage,expected:route,status:AppSchoolingVisual31.status(),panels:[...document.querySelectorAll('.page-content>.family31-menu-enter')].map(el=>getComputedStyle(el).animationName),container:getComputedStyle(document.querySelector('.page-content')).transform,nav:getComputedStyle(document.querySelector('.mobile-nav')).transform};
  },{selector,route});
+ assert.equal(result.route,route);
+ assert.equal(result.container,'none','Menu entrance must not transform the page container.');
+ assert.equal(result.nav,navBaselines.get(page),'Menu entrance must preserve the approved fixed-navigation centering transform.');
+ return result;
 }
 (async()=>{
  assert(integrated,'Use --integrated; this test never injects replacement app CSS or JS.');
@@ -46,14 +52,17 @@ async function navigate(page,selector,route){
   const page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
   await page.goto('http://127.0.0.1:'+server.address().port,{waitUntil:'networkidle'});
   await page.locator('#app').waitFor({state:'visible'});await page.evaluate(()=>document.fonts.ready);
-  const first=await mainInspect(page);assert.equal(first.status.background.renderer,'school31-svg-wave');assert(first.status.background.running);assert.equal(first.svgCount,1);assert.equal(first.duration,'14s');assert.equal(first.fill,'#de424c');assert.equal(first.filter,'22');assert.equal(first.background,'rgb(185, 28, 36)');assert.equal(first.beforeAnimation,'none');assert.equal(first.after,'none');assert(first.header.height>=148&&first.header.height<=181);assert(first.scrollWidth<=width+1);assert.equal(first.navTransform,'none');assert.equal(first.pageTransform,'none');
+  const first=await mainInspect(page);assert.equal(first.status.background.renderer,'school31-svg-wave');assert(first.status.background.running);assert.equal(first.svgCount,1);assert.equal(first.duration,'14s');assert.equal(first.fill,'#de424c');assert.equal(first.filter,'22');assert.equal(first.background,'rgb(185, 28, 36)');assert.equal(first.beforeAnimation,'none');assert.equal(first.after,'none');assert(first.header.height>=148&&first.header.height<=181);assert(first.scrollWidth<=width+1);assert.equal(first.pageTransform,'none');
+  // menu-v15.css deliberately centers the fixed bar with translateX(-50%).
+  // Preserve that matrix; only an additional entrance translation is forbidden.
+  assert.equal(first.navPosition,'fixed');assert.deepEqual({a:first.navMatrix.a,b:first.navMatrix.b,c:first.navMatrix.c,d:first.navMatrix.d,f:first.navMatrix.f},{a:1,b:0,c:0,d:1,f:0});assert(Math.abs(first.navMatrix.e+first.navBox.width/2)<1);assert(Math.abs(first.navBox.x+first.navBox.width/2-width/2)<1);navBaselines.set(page,first.navTransform);
   const seek=async time=>page.evaluate(async time=>{const svg=document.querySelector('.school31-wave');svg.pauseAnimations();svg.setCurrentTime(time);await new Promise(resolve=>requestAnimationFrame(resolve));const p=svg.querySelector('path').getPointAtLength(260);return{x:p.x,y:p.y};},time);
   const clip={x:2,y:12,width:20,height:Math.floor(first.header.height)-24};
   const a=await seek(0),imageA=await page.screenshot({clip});const b=await seek(7),imageB=await page.screenshot({clip});
   assert(Math.abs(a.y-b.y)>5,'The actual SVG path must morph, not only its reported clock.');assert.notEqual(digest(imageA),digest(imageB),'The red wave must visibly change.');
   const later=await mainInspect(page);assert.deepEqual(first.logo,later.logo);assert.deepEqual(first.header,later.header);
   await page.evaluate(()=>document.querySelector('.school31-wave').unpauseAnimations());await page.screenshot({path:path.join(out,'inicio-onda-'+width+'.png')});
-  const entry=await navigate(page,'.menu15-tile[data-page="examenes"]','examenes');assert.equal(entry.route,'examenes');assert(entry.panels.includes('family31-menu-in'));assert.equal(entry.container,'none');assert.equal(entry.nav,'none');
+  const entry=await navigate(page,'.menu15-tile[data-page="examenes"]','examenes');assert.equal(entry.route,'examenes');assert(entry.panels.includes('family31-menu-in'));assert.equal(entry.container,'none');assert.equal(entry.nav,first.navTransform);
   await page.waitForTimeout(390);assert.equal(await page.locator('.family31-menu-enter').count(),0);
   const inner=await page.locator('.family16-header').evaluate(h=>({after:getComputedStyle(h,'::after').display,name:getComputedStyle(h,'::before').animationName,status:AppSchoolingBackground.status()}));assert.equal(inner.after,'none');assert.equal(inner.name,'school29-red-tones');assert.notEqual(inner.status.renderer,'school31-svg-wave');
   await page.locator('[data-school-help]').first().click();await page.locator('.family17-contact-dialog').waitFor();
@@ -69,7 +78,7 @@ async function navigate(page,selector,route){
   // depending on headless window-manager background-tab behavior.
   const hidden=await page.evaluate(async()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));await Promise.resolve();return AppSchoolingVisual31.status().background;});assert.equal(hidden.running,false);assert.equal(hidden.hidden,true);
   await page.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));});await page.waitForTimeout(20);assert.equal((await mainInspect(page)).status.background.running,true);
-  report.viewports.push({width,height,header:first.header,logo:first.logo,main:first.status.background,waveGeometry:{a,b},menuEntry:entry,helpFonts:font,studyGroups:study.length,reduced:reduced.status.background,syntheticHidden:hidden});await context.close();
+  report.viewports.push({width,height,header:first.header,logo:first.logo,navBaseline:{transform:first.navTransform,matrix:first.navMatrix,box:first.navBox},main:first.status.background,waveGeometry:{a,b},menuEntry:entry,helpFonts:font,studyGroups:study.length,reduced:reduced.status.background,syntheticHidden:hidden});await context.close();
  }
  assert.deepEqual(errors,[]);report.checks.push('Integrated HTML only: no replacement CSS/JS injection.','Main header keeps its approved compact geometry, base red and still logo; a blurred lighter-red SVG band visibly morphs over 14 seconds.','Main/menu transitions affect content panels for 280 ms, never the fixed navigation or page container; secondary header keeps the approved treatment.','Manzanin help matches the ordinary app Arial family; main study categories are red with white type/icons and white reading bodies.','Reduced-motion preference and visibility callback pause the wave, and normal visibility/preference resumes it.');report.success=true;
 })().catch(error=>{report.error=error.stack;process.exitCode=1;}).finally(async()=>{report.errors=errors;fs.writeFileSync(path.join(out,'visual31-report.json'),JSON.stringify(report,null,2));await browser?.close();server.close();console.log(JSON.stringify(report));});
