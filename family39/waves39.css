@@ -1,0 +1,52 @@
+/* Fine corner silk shares the existing header box; the school mark stays still.
+   Sheen and fading live in the SVG. Keep the red center and header geometry. */
+html[data-family-mode="familias"] :is(.family16-header,#school-access .header22-access-hero){
+  background:#b91c24!important;
+}
+html[data-family-mode="familias"] :is(.family16-header,#school-access .header22-access-hero)::before,
+html[data-family-mode="familias"] :is(.family16-header,#school-access .header22-access-hero)::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  animation:none!important;
+  transform:none!important;
+  filter:none!important;
+  will-change:auto!important;
+}
+:is(.family16-header,#school-access .header22-access-hero)>:is(.school31-wave,.header22-wave){
+  display:none!important;
+  visibility:hidden!important;
+}
+:where(.school39-wave-host){
+  position:relative;
+}
+.school39-wave-host{
+  isolation:isolate;
+  overflow:hidden;
+}
+.school39-wave-host>.school39-soft-edge-waves{
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  width:100%!important;
+  height:100%!important;
+  display:block;
+  overflow:hidden;
+  pointer-events:none!important;
+  user-select:none;
+  contain:paint;
+}
+/* Do not replace position:absolute on the app's existing bell/back controls. */
+:where([data-school-wave39]) > :where(:not(.school39-soft-edge-waves)){
+  position:relative;
+  z-index:1;
+}
+:where(.family16-header,#school-access .header22-access-hero)>:where(:not(.school39-soft-edge-waves,.school31-wave,.header22-wave)){
+  position:relative;
+  z-index:1;
+}
+@media(prefers-reduced-motion:reduce){
+  .school39-wave-host>.school39-soft-edge-waves{
+    opacity:.72;
+  }
+}

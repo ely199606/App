@@ -1,0 +1,129 @@
+/* Access uses ordinary document flow so an Android IME resize can scroll the
+   whole form. No card overlaps the school logo or the preceding red header. */
+#school-access {
+  display: block;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  max-height: none;
+  padding: 0 0 max(24px, env(safe-area-inset-bottom, 0px));
+  overflow: visible;
+  background: #fff;
+}
+#school-access > .header22-access-hero {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 18px 20px;
+}
+#school-access .header22-access-hero > .access20-logo {
+  display: block;
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: clamp(128px, 43vw, 176px);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 989;
+  object-fit: contain;
+  margin: 0;
+}
+#school-access > .access20-card {
+  position: relative;
+  flex: none;
+  width: min(calc(100% - 32px), 390px);
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: 16px auto 0;
+  padding: 22px 22px 24px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+#school-access .access20-card > h1 {
+  font-size: 25px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  overflow-wrap: break-word;
+}
+#school-access .access20-intro { margin-bottom: 18px; }
+#school-access .access20-form {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+}
+#school-access .access20-form label { display: block; }
+#school-access .access20-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  font-size: 17px;
+  padding: 13px 14px;
+  box-sizing: border-box;
+}
+#school-access .access20-password {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+#school-access .access20-show {
+  position: static;
+  inset: auto;
+  width: 76px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 6px 8px;
+  white-space: normal;
+  box-sizing: border-box;
+}
+#school-access .access20-submit { flex: none; }
+#school-access .access20-recover {
+  align-self: stretch;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #055bab;
+  font: inherit;
+  line-height: 1.4;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#school-access .access20-contact {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 2px 0;
+  line-height: 1.45;
+  white-space: normal;
+  text-align: start;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+html[data-school-surface="login"] {
+  scroll-behavior: auto;
+  scroll-padding-block: 16px 24px;
+}
+#school-access :is(input, button, a) { scroll-margin-block: 16px 24px; }
+@media (max-width: 350px) {
+  #school-access > .access20-card { padding: 20px 18px 22px; }
+  #school-access .access20-card > h1 { font-size: 24px; }
+}
+@media (max-height: 480px) {
+  #school-access > .header22-access-hero { padding: 12px 16px; }
+  #school-access .header22-access-hero > .access20-logo { width: 112px; }
+  #school-access > .access20-card { margin-top: 12px; padding-top: 18px; }
+  #school-access .access20-card > h1 { font-size: 23px; }
+  #school-access .access20-intro { margin-bottom: 14px; }
+}
