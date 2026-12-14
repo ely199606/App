@@ -1,0 +1,52 @@
+/* Curved, translucent corner fabric shares the existing red header box. */
+:is(.family16-header,#school-access .header22-access-hero),
+.school40-wave-host{
+  background:#b91c24!important;
+}
+:is(.family16-header,#school-access .header22-access-hero,.school40-wave-host)::before,
+:is(.family16-header,#school-access .header22-access-hero,.school40-wave-host)::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  animation:none!important;
+  transform:none!important;
+  filter:none!important;
+  will-change:auto!important;
+}
+:is(.family16-header,#school-access .header22-access-hero,.school40-wave-host)>:is(.school31-wave,.header22-wave,.school39-soft-edge-waves){
+  display:none!important;
+  visibility:hidden!important;
+}
+:where(.school40-wave-host){
+  position:relative;
+}
+.school40-wave-host{
+  isolation:isolate;
+  overflow:hidden;
+}
+.school40-wave-host>.school40-soft-edge-waves{
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  width:100%!important;
+  height:100%!important;
+  display:block;
+  overflow:hidden;
+  pointer-events:none!important;
+  user-select:none;
+  contain:paint;
+}
+/* Preserve position:absolute on the app's existing bell and back controls. */
+:where([data-school-wave40]) > :where(:not(.school40-soft-edge-waves,.school39-soft-edge-waves,.school31-wave,.header22-wave)){
+  position:relative;
+  z-index:1;
+}
+:where(.family16-header,#school-access .header22-access-hero)>:where(:not(.school40-soft-edge-waves,.school39-soft-edge-waves,.school31-wave,.header22-wave)){
+  position:relative;
+  z-index:1;
+}
+@media(prefers-reduced-motion:reduce){
+  .school40-wave-host>.school40-soft-edge-waves{
+    opacity:.80;
+  }
+}
